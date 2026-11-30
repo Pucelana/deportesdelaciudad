@@ -1,0 +1,167 @@
+{% extends "footer/base_footer.html" %}
+
+{% block title %}Sobre Nosotros | Deportes de la Ciudad Valladolid{% endblock %}
+{% block description %}Conoce Deportes de la Ciudad, el portal informativo dedicado a los resultados, clasificaciones y
+actualidad de los equipos deportivos de Valladolid.{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb ms-1">
+        <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.nosotros') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Nosotros</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.contactanos') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Contactanos</a>
+        </li>
+        <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
+            Aviso Legal
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.privacidad') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Privacidad</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.cookies') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Cookies</a>
+        </li>
+    </ol>
+</nav>
+{% endblock %}
+{% block contenido %}
+<main class="container-lg my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="bg-white border-0 rounded-4 shadow-lg text-dark p-4 p-md-5 w-100">
+                <h2 class="text-center fs-1 pb-3"><strong>Aviso Legal</strong></h2>
+                <h3><strong>1. Datos Identificativos</strong></h3>
+                <p><strong>Nombre del sitio:</strong> deportesdelaciudad.es</p>
+                <p><strong>Titular:</strong> Vanesa Acebes Juarez</p>
+                <p><strong>Nif:</strong> 44914916X</p>
+                <p>
+                    <strong>Dirección:</strong> Santovenia de Pisuerga (Valladolid),
+                    España
+                </p>
+                <p>
+                    <strong>Correo electrónico:</strong><a href="mailto:deportedelaciudad26@gmail.com">
+                        deportesdelaciudad26@gmail.com</a>
+                </p>
+                <h3><strong>2. Objeto del sitio web</strong></h3>
+
+                <p>
+                    Deportes de la Ciudad es una plataforma de información y consulta
+                    deportiva centrada en los equipos y las competiciones de Valladolid
+                    y su entorno. Su finalidad es ofrecer a los usuarios información
+                    sobre calendarios, resultados, clasificaciones, estadísticas,
+                    historiales y resúmenes de las distintas competiciones deportivas.
+                </p>
+
+                <h3><strong>3. Condiciones de uso</strong></h3>
+
+                <p>
+                    El acceso y la utilización de este sitio web atribuyen la condición
+                    de usuario e implican la aceptación de las presentes condiciones.
+                    El usuario se compromete a utilizar los contenidos y servicios de
+                    forma responsable, conforme a la legislación vigente y sin realizar
+                    actividades que puedan perjudicar el funcionamiento del sitio web
+                    o los derechos de terceros.
+                </p>
+
+                <h3><strong>4. Responsabilidad sobre los contenidos</strong></h3>
+
+                <p>
+                    La información publicada en Deportes de la Ciudad se elabora a
+                    partir de datos de competiciones deportivas y fuentes relacionadas,
+                    junto con contenidos propios de carácter informativo y estadístico.
+                </p>
+
+                <p>
+                    Se procura mantener la información actualizada y ofrecer datos
+                    precisos. No obstante, pueden producirse errores u omisiones,
+                    así como modificaciones en resultados, calendarios y clasificaciones.
+                    Por este motivo, para cuestiones oficiales o decisiones relevantes,
+                    se recomienda contrastar la información con los organismos y las
+                    fuentes oficiales de cada competición.
+                </p>
+
+                <h3><strong>5. Propiedad intelectual e industrial</strong></h3>
+
+                <p>
+                    Los textos, análisis, resúmenes y demás contenidos originales
+                    elaborados para este sitio web están protegidos por la normativa
+                    aplicable en materia de propiedad intelectual.
+                </p>
+
+                <p>
+                    Los nombres, escudos, logotipos, fotografías y otros elementos
+                    gráficos relacionados con equipos, clubes y competiciones
+                    pertenecen a sus respectivos titulares. Su presencia en esta
+                    plataforma tiene finalidad informativa y de identificación
+                    deportiva, sin que ello implique la titularidad de dichos derechos.
+                </p>
+
+                <p>
+                    No se permite reproducir o utilizar los contenidos originales
+                    de esta web sin la autorización correspondiente, salvo en los
+                    casos permitidos por la legislación vigente.
+                </p>
+
+                <h3><strong>6. Enlaces a sitios externos</strong></h3>
+
+                <p>
+                    Este sitio web puede incluir enlaces a páginas de terceros para
+                    facilitar el acceso a información o servicios relacionados con
+                    la actividad deportiva. Deportes de la Ciudad no controla los
+                    contenidos ni las políticas de privacidad de dichos sitios
+                    externos, por lo que se recomienda consultar sus propias
+                    condiciones de uso.
+                </p>
+
+                <h3><strong>7. Publicidad y afiliación</strong></h3>
+
+                <p>
+                    Este sitio web puede mostrar publicidad propia o de terceros,
+                    incluidos servicios publicitarios como Google AdSense. Los
+                    anuncios se identificarán como contenido publicitario cuando
+                    corresponda.
+                </p>
+
+                <p>
+                    Asimismo, el sitio puede incluir enlaces de afiliación. Esto
+                    significa que el titular puede recibir una comisión cuando
+                    el usuario realiza una compra a través de determinados enlaces,
+                    sin que ello suponga un coste adicional para el usuario.
+                </p>
+
+                <p>
+                    En calidad de Afiliado de Amazon, Shein ó Awin/Decathlon, obtengo ingresos por las
+                    compras adscritas que cumplen los requisitos aplicables.
+                </p>
+
+                <h3><strong>8. Protección de datos y cookies</strong></h3>
+
+                <p>
+                    El tratamiento de los datos personales de los usuarios y el uso
+                    de cookies y tecnologías similares se regulan en las respectivas
+                    políticas de privacidad y cookies de este sitio web, disponibles
+                    para su consulta desde la página.
+                </p>
+
+                <h3><strong>9. Modificaciones</strong></h3>
+
+                <p>
+                    El titular se reserva el derecho a modificar o actualizar este
+                    aviso legal cuando resulte necesario para adaptarlo a cambios
+                    normativos, técnicos o en el funcionamiento del sitio web.
+                    Las modificaciones estarán disponibles en esta misma página.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

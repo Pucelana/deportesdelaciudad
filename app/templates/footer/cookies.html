@@ -1,0 +1,139 @@
+{% extends "footer/base_footer.html" %}
+
+{% block title %}Sobre Nosotros | Deportes de la Ciudad Valladolid{% endblock %}
+{% block description %}Conoce Deportes de la Ciudad, el portal informativo dedicado a los resultados, clasificaciones y
+actualidad de los equipos deportivos de Valladolid.{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb ms-1">
+        <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.nosotros') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Nosotros</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.contactanos') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Contactanos</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.aviso_legal') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Aviso Legal</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.privacidad') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Privacidad</a>
+        </li>
+        <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
+            Cookies
+        </li>
+    </ol>
+</nav>
+{% endblock %}
+{% block contenido %}
+<main class="container-lg my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="bg-white border-0 rounded-4 shadow-lg text-dark p-4 p-md-5 w-100">
+                <h2 class="text-center fs-1 pb-3">
+                    <strong>Política de cookies</strong>
+                </h2>
+
+                <p>
+                    En <strong>Deportes de la Ciudad</strong> utilizamos cookies y tecnologías similares
+                    para garantizar el funcionamiento de la página web, analizar su uso y,
+                    cuando corresponda, gestionar la publicidad. Esta política explica qué son
+                    las cookies, qué tipos pueden utilizarse y cómo puedes gestionar tus preferencias.
+                </p>
+
+                <h3><strong>¿Qué son las cookies?</strong></h3>
+
+                <p>
+                    Las cookies son pequeños archivos que se almacenan en el dispositivo del
+                    usuario cuando visita una página web. Permiten recordar determinadas
+                    preferencias, facilitar la navegación y obtener información sobre el uso
+                    del sitio web.
+                </p>
+
+                <h3><strong>¿Qué tipos de cookies utilizamos?</strong></h3>
+
+                <p>
+                    En Deportes de la Ciudad pueden utilizarse las siguientes categorías de cookies:
+                </p>
+
+                <p>
+                    <strong>Cookies técnicas o necesarias:</strong>
+                    permiten el funcionamiento básico de la página web, la navegación y el uso
+                    de sus diferentes servicios. Estas cookies no requieren consentimiento cuando
+                    son estrictamente necesarias para prestar el servicio solicitado.
+                </p>
+
+                <p>
+                    <strong>Cookies de análisis:</strong>
+                    permiten conocer cómo utilizan los visitantes la página web, qué apartados
+                    consultan y cómo interactúan con sus contenidos. Para estas mediciones
+                    podemos utilizar Google Analytics, con el fin de obtener estadísticas y
+                    mejorar el funcionamiento y los contenidos del sitio.
+                </p>
+
+                <p>
+                    <strong>Cookies publicitarias:</strong>
+                    Si se incorpora publicidad mediante Google AdSense, podrán utilizarse
+                    cookies y tecnologías similares para gestionar la publicidad, medir su
+                    rendimiento y, cuando el usuario lo autorice, personalizar los anuncios.
+                </p>
+
+                <h3><strong>Cookies de terceros</strong></h3>
+
+                <p>
+                    Algunos servicios externos utilizados en la web, como Google Analytics
+                    o, en su caso, Google AdSense, pueden utilizar sus propias cookies
+                    y tecnologías de almacenamiento. Estos servicios se rigen también por
+                    sus respectivas políticas de privacidad.
+                </p>
+
+                <p>
+                    Puedes consultar más información en las
+                    <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">
+                        políticas de privacidad de Google
+                    </a>.
+                </p>
+
+                <h3><strong>Gestión y configuración de cookies</strong></h3>
+
+                <p>
+                    Puedes aceptar, rechazar o configurar las cookies no necesarias mediante
+                    las opciones disponibles en el aviso o panel de configuración de cookies
+                    de la página web.
+                </p>
+
+                <p>
+                    También puedes eliminar o bloquear las cookies desde la configuración
+                    de tu navegador. Ten en cuenta que desactivar determinadas cookies
+                    puede afectar al funcionamiento de algunos servicios.
+                </p>
+
+                <p>
+                    Para obtener más información sobre el uso de cookies y tus derechos,
+                    puedes consultar la
+                    <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">
+                        Agencia Española de Protección de Datos (AEPD)
+                    </a>.
+                </p>
+
+                <h3><strong>Actualizaciones de esta política</strong></h3>
+
+                <p>
+                    Esta política podrá actualizarse cuando se incorporen nuevos servicios,
+                    herramientas o tecnologías que impliquen el uso de cookies en la página web.
+                </p>
+
+                <p>Última actualización: 30/11/2026</p>
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

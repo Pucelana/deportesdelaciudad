@@ -1,0 +1,187 @@
+{% extends "footer/base_footer.html" %}
+
+{% block title %}Sobre Nosotros | Deportes de la Ciudad Valladolid{% endblock %}
+{% block description %}Conoce Deportes de la Ciudad, el portal informativo dedicado a los resultados, clasificaciones y
+actualidad de los equipos deportivos de Valladolid.{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb ms-1">
+        <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
+        </li>
+        <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
+            Nosotros
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.contactanos') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Contactanos</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.aviso_legal') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Aviso Legal</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.privacidad') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Privacidad</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.cookies') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Cookies</a>
+        </li>
+    </ol>
+</nav>
+{% endblock %}
+{% block contenido %}
+<main class="container-lg my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="bg-white border-0 rounded-4 shadow-lg text-dark p-4 p-md-5 w-100">
+                <h2 class="text-center fs-1 pb-3"><strong>Nosotros</strong></h2>
+                <p>
+                    Bienvenid@s a <strong><i>deportesdelaciudad</i></strong>, nos apasiona ofrecer la mejor información y cobertura sobre los
+                    deportes de <i>Valladolid</i> en sus diferentes disciplinas. Hemos creado una
+                    plataforma completa que abarca diversos deportes y competiciones,
+                    proporcionando a nuestros usuarios acceso fácil a calendarios,
+                    resultados, clasificaciones y análisis detallados. ¡Descubre todo lo
+                    que tenemos preparado para ti!
+                </p>
+                <div>
+                    <h2>Deportes Disponibles</h2>
+                    <p>
+                        Hemos incorporado una variedad de deportes para que todos los
+                        aficionados encuentren su lugar:
+                    </p>
+                    <ul>
+                        <li>Baloncesto</li>
+                        <li>Balonmano</li>
+                        <li>Fútbol</li>
+                        <li>Fútbol Adaptado</li>
+                        <li>Fútbol Sala</li>
+                        <li>Hockey Línea</li>
+                        <li>Rugby</li>
+                        <li>Voleibol</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Características de la Página</h2>
+                    <ul>
+                        <li>Calendarios individuales de cada equipo</li>
+                        <li>Resultados de cada jornada</li>
+                        <li>Clasificaciones actualizadas</li>
+                        <li>Análisis de los objetivos de cada equipo</li>
+                        <li>Historiales, gráficas y palmares de cada equipo</li>
+                        <li>Eliminatorias de la copa</li>
+                        <li>Competiciones europeas</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Copa y Europa</h2>
+                    <h5>Eliminatorias de la Copa</h5>
+                    <p>
+                        Sigue de cerca las eliminatorias de la Copa en cada deporte y
+                        mantente informado sobre los equipos que luchan por el título.
+                    </p>
+                    <h5>Competiciones Europeas</h5>
+                    <p>
+                        Accede a la información de las competiciones europeas, con
+                        detalles sobre los equipos y los partidos.
+                    </p>
+                </div>
+                <div>
+                    <h2>Sistemas de Ligas</h2>
+                    <p>
+                        Cada deporte tiene su propio sistema de liga con diferentes
+                        niveles y estructuras. Te ofrecemos una descripción detallada de
+                        cada uno de ellos, tanto femenino como masculino:
+                    </p>
+                    <h5>Baloncesto Silla de Ruedas</h5>
+                    <p>
+                        Liga BSR División de Honor, Liga BSR 1ª División, Liga BSR 2ª
+                        División y Copa de Europa.
+                    </p>
+                    <h5>Baloncesto Femenino</h5>
+                    <p>
+                        Liga Femenina Endesa, Liga Femenina Challenge, Liga Femenina 2, 1ª
+                        División Femenina, Euroliga Femenina y Eurocopa Femenina
+                    </p>
+                    <h5>Baloncesto Masculino</h5>
+                    <p>
+                        Liga ACB, Liga Primera FEB, Liga Segunda FEB, Liga EBA, 1ª División
+                        Nacional, Euroliga y Eurocup.
+                    </p>
+                    <h5>Balonmano Femenino</h5>
+                    <p>
+                        Liga Guerrera Ibérdrola, División Honor Oro, División Honor Plata,
+                        EHF Champions League y EHF European League.
+                    </p>
+                    <h5>Balonmano Masculino</h5>
+                    <p>
+                        Liga Asobal, División Honor Plata, 1ª División Nacional, 2ª
+                        División Nacional, Competiciones Territoriales Autonómicas, EHF Champions League
+                        y EHF European League.
+                    </p>
+                    <h5>Fútbol Adaptado</h5>
+                    <p>
+                    Liga Genius.
+                    </p>
+                    <h5>Fútbol Femenino</h5>
+                    <p>
+                        Liga 1ª División Nacional, Liga 1ª Federación, Liga 2ª Federación,
+                        Liga 3ª Federación, Liga Gonalpi, Liga Doble G y Liga de
+                        Campeones.
+                    </p>
+                    <h5>Fútbol Masculino</h5>
+                    <p>
+                        Liga EA Sports, Liga Hypermotion, Liga 1ª Federación, Liga 2ª
+                        Federación, Liga 3ª Federación, 1ª Div. Regional Aficionados, 1ª
+                        Div. Provincial Aficionados, 2ª Div. Provincial Aficionados, 3ª
+                        Div. Provincial Aficionados, Champions League, Europa League,
+                        Conference League.
+                    </p>
+                    <h5>Fútbol Sala Femenino</h5>
+                    <p>Actualmente no hay equipos de Valladolid en esta categoría.</p>
+                    <h5>Fútbol Sala Masculino</h5>
+                    <p>
+                        Liga 1ª División, Liga 2ª División, Liga 2ª División B, Liga 3ª
+                        División, Champions.
+                    </p>
+                    <h5>Hockey Línea Femenina</h5>
+                    <p>
+                        Liga Élite Iberdrola, Liga Oro Femenina, Liga Plata Femenina y
+                        Copa de Europa.
+                    </p>
+                    <h5>Hockey Línea Masculino</h5>
+                    <p>
+                        Liga Élite Masculina, Liga Oro Masculina, Liga Plata Masculina y
+                        Copa de Europa.
+                    </p>
+                    <h5>Rugby Femenino</h5>
+                    <p>
+                        División de Honor Femenina, División Honor B Femenina, Copa
+                        Ibérica.
+                    </p>
+                    <h5>Rugby Masculino</h5>
+                    <p>División Honor, División Honor B, Copa Ibérica.</p>
+                    <h5>Voleibol Femenino</h5>
+                    <p>SuperLiga Femenina, SuperLiga Femenina 2, 1ª División Femenina, 2ª División Femenina.</p>
+                    <h5>Voleibol Masculino</h5>
+                    <p>
+                        Superliga Masculina, Superliga Masculina 2, 1ª División Masculina,
+                        CEV Champions League, Challenge Cup.
+                    </p>
+                </div>
+                <div>
+                    <p>
+                        ¡Explora y disfruta del deporte con nosotros! Estamos
+                        comprometidos a ofrecerte la mejor experiencia deportiva en línea.
+                        Si tienes alguna pregunta o sugerencia, no dudes en ponerte en
+                        <a href="#contactanos-modal" id="contacto-link" class="text-decoration-none">contacto</a>
+                        con nuestro equipo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

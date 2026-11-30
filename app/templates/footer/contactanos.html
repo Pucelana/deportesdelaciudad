@@ -1,0 +1,55 @@
+{% extends "footer/base_footer.html" %}
+
+{% block title %}Sobre Nosotros | Deportes de la Ciudad Valladolid{% endblock %}
+{% block description %}Conoce Deportes de la Ciudad, el portal informativo dedicado a los resultados, clasificaciones y
+actualidad de los equipos deportivos de Valladolid.{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb ms-1">
+        <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.nosotros') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Nosotros</a>
+        </li>
+        <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
+            Contáctanos
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.aviso_legal') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Aviso Legal</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.privacidad') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Privacidad</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.cookies') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Cookies</a>
+        </li>
+    </ol>
+</nav>
+{% endblock %}
+{% block contenido %}
+<main class="container-lg my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="bg-white border-0 rounded-4 shadow-lg text-dark p-4 p-md-5 w-100">
+                <h2 class="text-center fs-1 pb-3"><strong>Contáctanos</strong></h2>
+                <p class="fs-4 text-center">
+                    Escribenos tus sugerencias, preguntas o alguna información adicional
+                    que se nos haya pasado a nosotros. Para cualquier pregunta,
+                    sugerencia o información adicional contacta con nosotros
+                    directamente a nuestro gmail de la página
+                    <a href="mailto:deportesdelaciudad26@gmail.com?subject=Mi consulta desde la página web deportesdelaciudad.es&body=Hola, me pongo en contacto con vosotros para......"
+                        class="fs-5 text-center d-flex justify-content-center pt-3">deportesdelaciudad26@gmail.com</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

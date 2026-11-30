@@ -3812,6 +3812,23 @@ def seccion_vall_sala():
         ))
     )
 
+# NOSOTROS-CONTACTANOS-AVISO LEGAL-PRIVACIDAD-COOKIES
+@secciones_bp.route("/footer/nosotros")
+def nosotros():
+    return render_template("footer/nosotros.html")
+@secciones_bp.route("/footer/contactanos")
+def contactanos():
+    return render_template("footer/contactanos.html")
+@secciones_bp.route("/footer/aviso_legal")
+def aviso_legal():
+    return render_template("footer/aviso_legal.html")
+@secciones_bp.route("/footer/privacidad")
+def privacidad():
+    return render_template("footer/privacidad.html")
+@secciones_bp.route("/footer/cookies")
+def cookies():
+    return render_template("footer/cookies.html")
+
 # Rutas de sistemas de ligas
 @secciones_bp.route("/sistema_ligas/futbol")
 def sistema_ligas_futbol():

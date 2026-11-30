@@ -88,8 +88,6 @@ def obtener_rutas(tipo=None):
         if "copa" in ruta.lower():
             print(f"{ruta} ---> {cat}")
 
-        print(ruta, "=>", cat)
-
         if cat == tipo:
             rutas.append(ruta)
 
@@ -106,6 +104,9 @@ def categoria(url):
         return "general"
 
     if url.startswith("/seccion"):
+        return "general"
+
+    if url.startswith("/footer"):
         return "general"
 
     if url == "/resultados":
@@ -263,6 +264,9 @@ def prioridad(url):
     if "sistema_ligas" in url:
         return "0.80"
 
+    if url.startswith("/footer"):
+      return "0.50"
+
     return "0.75"
 
 # FRECUENCIA DE ACTUALIZACIÓN
@@ -306,6 +310,9 @@ def frecuencia(url):
 
     if "sistema_ligas" in url:
         return "monthly"
+
+    if url.startswith("/footer"):
+      return "monthly"
 
     return "weekly"
 

@@ -28,7 +28,9 @@ def sitemap_index():
 
         "sitemap_europa.xml",
 
-        "sitemap_historial.xml"
+        "sitemap_historial.xml",
+        
+        "sitemap_resumenes.xml"
     ]
 
     xml = [

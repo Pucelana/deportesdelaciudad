@@ -672,62 +672,46 @@
           <img src="{{ url_for('static', filename='img/deporteciudad_sf1.webp') }}" alt="Deportes de la Ciudad" />
         </div>
       </section>
+      <section class="container my-3 text-start">
+        <h1 class="h5 fw-bold mb-2 text-center">Actualidad y seguimiento del deporte de Valladolid</h1>
+
+        <!-- Párrafo 1: Siempre visible -->
+        <p class="small mb-2">
+          En <strong>Deportes de la Ciudad</strong> seguimos cada fin de semana la actualidad competitiva de los principales clubes y equipos de Valladolid y su provincia. Desde el fútbol profesional y semiprofesional con el Real Valladolid, RV Promesas, Atlético Tordesillas, RV Femenino y CD Parquesol, hasta la élite nacional del balonmano con el Recoletas Atlético Valladolid y el Aula Valladolid.
+        </p>
+
+        <!-- Párrafos 2 y 3: Ocultos hasta que pulsen "Leer más" -->
+        <div class="collapse" id="textoPortadaExtra">
+          <p class="small mb-2">
+            Nuestra cobertura abarca también el baloncesto vallisoletano con el CBC Valladolid, Pucela Basket y el BSR Valladolid en baloncesto en silla de ruedas, además de disciplinas con enorme tradición en nuestra ciudad como el rugby (VRAC Quesos Entrepinares, CR El Salvador, El Salvador R.C), el hockey línea (CPLV Caja Rural y CPLV Panteras), el voleibol (Universidad VCV, VCV Vacceas, Valcyl VCV y CD San José) y el fútbol sala (Valladolid Tierno Galván y Valladolid Sport Sala).
+          </p>
+          <p class="small mb-2">
+            En cada jornada actualizamos los marcadores, las tablas de clasificación, los próximos horarios y nuestros resúmenes detallados para que jugadores, cuerpos técnicos y aficionados dispongan de toda la información deportiva local reunida en un único portal.
+          </p>
+        </div>
+
+        <!-- Botón desplegable -->
+        <button class="btn btn-link btn-sm text-decoration-none fw-bold p-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#textoPortadaExtra" aria-expanded="false" aria-controls="textoPortadaExtra">
+          Leer más...
+        </button>
+      </section>
       <section id="escudos-wrapper" class="container-fluid">
         <div class="escudos-container mt-2 mb-2">
           <div class="container-lg d-flex justify-content-center flex-wrap gap-2">
             <!-- Reemplazá los src con las rutas de tus escudos -->
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/valla_voley_sf-small.webp"
-                  class="escudo"
-                  alt="VCV Vacceas"
-                />
-                <span class="escudo-nombre">VCV Vacceas</span>
-              </a>-->
             <a href="#" class="escudo-link">
               <img src="/static/img/san_jose_sf-small.webp" class="escudo" alt="CD San Jose" />
               <span class=""></span>
             </a>
-            <!--<a href="/seccion/cdsi_vall" class="escudo-link">
-                <img
-                  src="/static/img/cdsi_vall_sf.png"
-                  class="escudo"
-                  alt="CDSI Valladolid"
-                />
-                <span class="escudo-nombre">CDSI Valladolid</span>
-              </a>-->
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/salvador_sf-small.webp"
-                  class="escudo"
-                  alt="El Salvador R.C."
-                />
-                <span class="escudo-nombre">El Salvador R.C.</span>
-              </a>-->
             <a href="#" class="escudo-link">
               <img src="/static/img/parquesol_sf1-small.webp" class="escudo" alt="CD Parquesol" />
               <span class=""></span>
             </a>
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/pucela_sf-small.webp"
-                  class="escudo"
-                  alt="RV Femenino"
-                />
-                <span class="escudo-nombre">RV Femenino</span>
-              </a>-->
             <a href="#" class="escudo-link">
               <img src="/static/img/galvan_sf-small.webp" class="escudo" alt="Valladolid Tierno Galván" />
               <span class=""></span>
             </a>
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/cplv_sf-small.webp"
-                  class="escudo"
-                  alt="CPLV Panteras C.R"
-                />
-                <span class="escudo-nombre">CPLV Panteras C.R</span>
-              </a>-->
             <a href="#" class="escudo-link">
               <img src="/static/img/aliados_sf-small.webp" class="escudo" alt="BSR Valladolid" />
               <span class=""></span>
@@ -736,22 +720,6 @@
               <img src="/static/img/vall_sala_sf-small.webp" class="escudo" alt="Valladolid SS" />
               <span class=""></span>
             </a>
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/valla_voley_sf-small.webp"
-                  class="escudo"
-                  alt="Valcyl VCV"
-                />
-                <span class="escudo-nombre">Valcyl VCV</span>
-              </a>-->
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/pucela_sf-small.webp"
-                  class="escudo"
-                  alt="RV Promesas"
-                />
-                <span class="escudo-nombre">RV Promesas</span>
-              </a>-->
             <a href="#" class="escudo-link">
               <img src="/static/img/torde_sf-small.webp" class="escudo" alt="Atl.Tordesillas" />
               <span class=""></span>
@@ -792,14 +760,6 @@
               <img src="/static/img/vrac_sf-small.webp" class="escudo" alt="VRAC" />
               <span class=""></span>
             </a>
-            <!--<a href="#" class="escudo-link">
-                <img
-                  src="/static/img/pucela_sf-small.webp"
-                  class="escudo"
-                  alt="Real ValladoliDi"
-                />
-                <span class="escudo-nombre">Real ValladoliDi</span>
-              </a>-->
           </div>
         </div>
       </section>
@@ -872,10 +832,6 @@
       </section>
       <!--Logos Escudos-->
     </main>
-    <!--<section class="container-fluid px-2 my-2 text-center">
-      <script async="async" data-cfasync="false" src="https://bauval.org/21/e19a6feea026e3f36503a6d27762e03a"></script>
-      <div id="container-e19a6feea026e3f36503a6d27762e03a"></div>
-    </section>-->
     <footer class="container-fluid mt-auto footer-seccion py-3">
       <div class="container-lg">
         <!-- REDES SOCIALES -->
@@ -930,19 +886,19 @@
             </h4>
           </div>
           <div class="col-12 col-lg-7 d-flex flex-wrap justify-content-center align-items-center mb-2 mb-lg-0">
-            <a href="#" id="nosotros-link" class="text-decoration-none">
+            <a href="{{ url_for('secciones.nosotros') }}" class="text-decoration-none">
               <h5 class="text-white text-footer ms-1 mb-1">Nosotros -</h5>
             </a>
-            <a href="#" id="contactanos-link" class="text-decoration-none">
+            <a href="{{ url_for('secciones.contactanos') }}" id="contactanos-link" class="text-decoration-none">
               <h5 class="text-white ms-1 mb-1">Contáctanos -</h5>
             </a>
-            <a href="#" id="aviso-legal-link" class="text-decoration-none">
+            <a href="{{ url_for('secciones.aviso_legal') }}" id="aviso-legal-link" class="text-decoration-none">
               <h5 class="text-white text-footer ms-1 mb-1">Aviso legal -</h5>
             </a>
-            <a href="#" id="politica-privacidad-link" class="text-decoration-none">
+            <a href="{{ url_for('secciones.privacidad') }}" id="politica-privacidad-link" class="text-decoration-none">
               <h5 class="text-white text-footer ms-1 mb-1">Privacidad -</h5>
             </a>
-            <a href="#" id="politica-cookies-link" class="text-decoration-none">
+            <a href="{{ url_for('secciones.cookies') }}" id="politica-cookies-link" class="text-decoration-none">
               <h5 class="text-white text-footer ms-1 mb-1">Cookies</h5>
             </a>
           </div>
@@ -953,479 +909,6 @@
         </div>
       </div>
     </footer>
-    <!-- Modales -->
-    <div id="aviso-legal-modal" class="custom-modal aviso-legal-modal text-dark">
-      <!-- Aviso Legal -->
-      <div class="custom-modal-content aviso-legal-content">
-        <span class="custom-close" id="close-aviso-legal">&times;</span>
-        <h2 class="text-center fs-1 pb-3"><strong>Aviso Legal</strong></h2>
-        <h3><strong>1. Datos Identificativos</strong></h3>
-        <p><strong>Nombre del sitio:</strong> deportesdelaciudad.es</p>
-        <p><strong>Titular:</strong> Vanesa Acebes Juarez</p>
-        <p><strong>Nif:</strong> 44914916X</p>
-        <p>
-          <strong>Dirección:</strong> Santovenia de Pisuerga (Valladolid),
-          España
-        </p>
-        <p>
-          <strong>Correo electrónico:</strong><a href="mailto:deportedelaciudad26@gmail.com">
-            deportesdelaciudad26@gmail.com</a>
-        </p>
-        <h3><strong>2. Objeto del sitio web</strong></h3>
-
-        <p>
-          Deportes de la Ciudad es una plataforma de información y consulta
-          deportiva centrada en los equipos y las competiciones de Valladolid
-          y su entorno. Su finalidad es ofrecer a los usuarios información
-          sobre calendarios, resultados, clasificaciones, estadísticas,
-          historiales y resúmenes de las distintas competiciones deportivas.
-        </p>
-
-        <h3><strong>3. Condiciones de uso</strong></h3>
-
-        <p>
-          El acceso y la utilización de este sitio web atribuyen la condición
-          de usuario e implican la aceptación de las presentes condiciones.
-          El usuario se compromete a utilizar los contenidos y servicios de
-          forma responsable, conforme a la legislación vigente y sin realizar
-          actividades que puedan perjudicar el funcionamiento del sitio web
-          o los derechos de terceros.
-        </p>
-
-        <h3><strong>4. Responsabilidad sobre los contenidos</strong></h3>
-
-        <p>
-          La información publicada en Deportes de la Ciudad se elabora a
-          partir de datos de competiciones deportivas y fuentes relacionadas,
-          junto con contenidos propios de carácter informativo y estadístico.
-        </p>
-
-        <p>
-          Se procura mantener la información actualizada y ofrecer datos
-          precisos. No obstante, pueden producirse errores u omisiones,
-          así como modificaciones en resultados, calendarios y clasificaciones.
-          Por este motivo, para cuestiones oficiales o decisiones relevantes,
-          se recomienda contrastar la información con los organismos y las
-          fuentes oficiales de cada competición.
-        </p>
-
-        <h3><strong>5. Propiedad intelectual e industrial</strong></h3>
-
-        <p>
-          Los textos, análisis, resúmenes y demás contenidos originales
-          elaborados para este sitio web están protegidos por la normativa
-          aplicable en materia de propiedad intelectual.
-        </p>
-
-        <p>
-          Los nombres, escudos, logotipos, fotografías y otros elementos
-          gráficos relacionados con equipos, clubes y competiciones
-          pertenecen a sus respectivos titulares. Su presencia en esta
-          plataforma tiene finalidad informativa y de identificación
-          deportiva, sin que ello implique la titularidad de dichos derechos.
-        </p>
-
-        <p>
-          No se permite reproducir o utilizar los contenidos originales
-          de esta web sin la autorización correspondiente, salvo en los
-          casos permitidos por la legislación vigente.
-        </p>
-
-        <h3><strong>6. Enlaces a sitios externos</strong></h3>
-
-        <p>
-          Este sitio web puede incluir enlaces a páginas de terceros para
-          facilitar el acceso a información o servicios relacionados con
-          la actividad deportiva. Deportes de la Ciudad no controla los
-          contenidos ni las políticas de privacidad de dichos sitios
-          externos, por lo que se recomienda consultar sus propias
-          condiciones de uso.
-        </p>
-
-        <h3><strong>7. Publicidad y afiliación</strong></h3>
-
-        <p>
-          Este sitio web puede mostrar publicidad propia o de terceros,
-          incluidos servicios publicitarios como Google AdSense ó Adsterra. Los
-          anuncios se identificarán como contenido publicitario cuando
-          corresponda.
-        </p>
-
-        <p>
-          Asimismo, el sitio puede incluir enlaces de afiliación. Esto
-          significa que el titular puede recibir una comisión cuando
-          el usuario realiza una compra a través de determinados enlaces,
-          sin que ello suponga un coste adicional para el usuario.
-        </p>
-
-        <p>
-          En calidad de Afiliado de Amazon, Shein ó Decathlon, obtengo ingresos por las
-          compras adscritas que cumplen los requisitos aplicables.
-        </p>
-
-        <h3><strong>8. Protección de datos y cookies</strong></h3>
-
-        <p>
-          El tratamiento de los datos personales de los usuarios y el uso
-          de cookies y tecnologías similares se regulan en las respectivas
-          políticas de privacidad y cookies de este sitio web, disponibles
-          para su consulta desde la página.
-        </p>
-
-        <h3><strong>9. Modificaciones</strong></h3>
-
-        <p>
-          El titular se reserva el derecho a modificar o actualizar este
-          aviso legal cuando resulte necesario para adaptarlo a cambios
-          normativos, técnicos o en el funcionamiento del sitio web.
-          Las modificaciones estarán disponibles en esta misma página.
-        </p>
-
-      </div>
-    </div>
-    <div id="politica-privacidad-modal" class="custom-modal politica-privacidad-modal text-dark">
-      <div class="custom-modal-content politica-privacidad-content">
-        <span class="custom-close" id="close-politica-privacidad">&times;</span>
-        <h2 class="text-center fs-1 pb-3">
-          <strong>Política de Privacidad</strong>
-        </h2>
-        <h3><strong>1. Responsable</strong></h3>
-        <p>
-          El responsable de este sitio web es el titular indicado en el
-          <strong>Aviso Legal</strong> de deportesdelaciudad.es.
-        </p>
-        <p>
-          Para cualquier cuestión relacionada con la privacidad puede ponerse
-          en contacto a través del correo electrónico:<a href="mailto:deportesdelaciudad26@gmail.com">
-            deportesdelaciudad26@gmail.com</a>
-        </p>
-        <h3><strong>2. Recogida de datos personales</strong></h3>
-        <p>
-          Actualmente, deportesdelaciudad.es es un sitio web de carácter
-          informativo y no dispone de sistemas de registro de usuarios,
-          cuentas personales, boletines de suscripción ni formularios
-          destinados a recopilar y almacenar datos personales de los usuarios.
-        </p>
-        <p>
-          Por tanto, el sitio web no solicita ni recopila directamente
-          información personal de los usuarios para crear perfiles, cuentas o
-          bases de datos de usuarios.
-        </p>
-        <h3><strong>3. Contacto por correo electrónico</strong></h3>
-        <p>
-          El sitio web proporciona una dirección de correo electrónico para
-          que los usuarios puedan realizar consultas, sugerencias o ponerse en
-          contacto con el responsable del sitio.
-        </p>
-        <p>
-          Si un usuario decide contactar voluntariamente por correo
-          electrónico, los datos incluidos en dicho mensaje serán tratados
-          únicamente con la finalidad de atender y responder a la consulta
-          realizada.
-        </p>
-        <h3><strong>4. Cookies</strong></h3>
-        <p>
-          El funcionamiento del sitio web puede requerir determinadas cookies
-          técnicas o de sesión necesarias para prestar correctamente algunos
-          servicios y facilitar la navegación.
-        </p>
-        <p>
-          Para obtener información detallada sobre las cookies utilizadas en
-          este sitio web, puede consultar nuestra
-          <strong>Política de Cookies</strong>.
-        </p>
-        <h3><strong>5. Enlaces a terceros</strong></h3>
-        <p>
-          Este sitio web puede contener enlaces a páginas web de terceros,
-          deportesdelaciudad.es no es responsable de las políticas de
-          privacidad ni del tratamiento de datos que realicen dichos sitios.
-          Se recomienda consultar sus respectivas políticas de privacidad
-          antes de facilitar cualquier información personal.
-        </p>
-        <h3><strong>6. Derechos de los usuarios</strong></h3>
-        <p>
-          En caso de que una persona facilite voluntariamente datos personales
-          mediante comunicación por correo electrónico, podrá ejercer los
-          derechos que le correspondan conforme a la normativa aplicable,
-          dirigiéndose a:
-        </p>
-        <p class="text-center">
-          <a href="mailto:deportesdelaciudad26@gmail.com">
-            deportesdelaciudad26@gmail.com</a>
-        </p>
-        <h3><strong>7. Actualización de la política</strong></h3>
-        <p>
-          Esta Política de Privacidad podrá ser modificada cuando cambien las
-          funcionalidades del sitio web, los servicios utilizados o la
-          normativa aplicable.
-        </p>
-        <p><strong>Última actualización:</strong> 24/11/2026</p>
-      </div>
-    </div>
-    <div id="politica-cookies-modal" class="custom-modal politica-cookies-modal text-dark">
-      <!-- Política de Cookies -->
-      <div class="custom-modal-content politica-cookies-content">
-        <span class="custom-close" id="close-politica-cookies">&times;</span>
-
-        <h2 class="text-center fs-1 pb-3">
-          <strong>Política de cookies</strong>
-        </h2>
-
-        <p>
-          En <strong>Deportes de la Ciudad</strong> utilizamos cookies y tecnologías similares
-          para garantizar el funcionamiento de la página web, analizar su uso y,
-          cuando corresponda, gestionar la publicidad. Esta política explica qué son
-          las cookies, qué tipos pueden utilizarse y cómo puedes gestionar tus preferencias.
-        </p>
-
-        <h3><strong>¿Qué son las cookies?</strong></h3>
-
-        <p>
-          Las cookies son pequeños archivos que se almacenan en el dispositivo del
-          usuario cuando visita una página web. Permiten recordar determinadas
-          preferencias, facilitar la navegación y obtener información sobre el uso
-          del sitio web.
-        </p>
-
-        <h3><strong>¿Qué tipos de cookies utilizamos?</strong></h3>
-
-        <p>
-          En Deportes de la Ciudad pueden utilizarse las siguientes categorías de cookies:
-        </p>
-
-        <p>
-          <strong>Cookies técnicas o necesarias:</strong>
-          permiten el funcionamiento básico de la página web, la navegación y el uso
-          de sus diferentes servicios. Estas cookies no requieren consentimiento cuando
-          son estrictamente necesarias para prestar el servicio solicitado.
-        </p>
-
-        <p>
-          <strong>Cookies de análisis:</strong>
-          permiten conocer cómo utilizan los visitantes la página web, qué apartados
-          consultan y cómo interactúan con sus contenidos. Para estas mediciones
-          podemos utilizar Google Analytics, con el fin de obtener estadísticas y
-          mejorar el funcionamiento y los contenidos del sitio.
-        </p>
-
-        <p>
-          <strong>Cookies publicitarias:</strong>
-          Si se incorpora publicidad mediante Google AdSense o Adsterra, podrán utilizarse
-          cookies y tecnologías similares para gestionar la publicidad, medir su
-          rendimiento y, cuando el usuario lo autorice, personalizar los anuncios.
-        </p>
-
-        <h3><strong>Cookies de terceros</strong></h3>
-
-        <p>
-          Algunos servicios externos utilizados en la web, como Google Analytics
-          o, en su caso, Google AdSense, Adsterra, pueden utilizar sus propias cookies
-          y tecnologías de almacenamiento. Estos servicios se rigen también por
-          sus respectivas políticas de privacidad.
-        </p>
-
-        <p>
-          Puedes consultar más información en las
-          <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">
-            políticas de privacidad de Google
-          </a>.
-        </p>
-
-        <h3><strong>Gestión y configuración de cookies</strong></h3>
-
-        <p>
-          Puedes aceptar, rechazar o configurar las cookies no necesarias mediante
-          las opciones disponibles en el aviso o panel de configuración de cookies
-          de la página web.
-        </p>
-
-        <p>
-          También puedes eliminar o bloquear las cookies desde la configuración
-          de tu navegador. Ten en cuenta que desactivar determinadas cookies
-          puede afectar al funcionamiento de algunos servicios.
-        </p>
-
-        <p>
-          Para obtener más información sobre el uso de cookies y tus derechos,
-          puedes consultar la
-          <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">
-            Agencia Española de Protección de Datos (AEPD)
-          </a>.
-        </p>
-
-        <h3><strong>Actualizaciones de esta política</strong></h3>
-
-        <p>
-          Esta política podrá actualizarse cuando se incorporen nuevos servicios,
-          herramientas o tecnologías que impliquen el uso de cookies en la página web.
-        </p>
-
-        <p>Última actualización: 24/11/2026</p>
-      </div>
-      <div id="nosotros-modal" class="custom-modal nosotros-modal text-dark">
-        <!-- Nosotros -->
-        <div class="custom-modal-content nosotros-content">
-          <span class="custom-close" id="close-nosotros">&times;</span>
-          <h2 class="text-center fs-1 pb-3"><strong>Nosotros</strong></h2>
-          <p>
-            Bienvenid@s a <strong><i>deportesdelaciudad</i></strong>, nos apasiona ofrecer la mejor información y
-            cobertura sobre los
-            deportes de <i>Valladolid</i> en sus diferentes disciplinas. Hemos creado una
-            plataforma completa que abarca diversos deportes y competiciones,
-            proporcionando a nuestros usuarios acceso fácil a calendarios,
-            resultados, clasificaciones y análisis detallados. ¡Descubre todo lo
-            que tenemos preparado para ti!
-          </p>
-          <div>
-            <h2>Deportes Disponibles</h2>
-            <p>
-              Hemos incorporado una variedad de deportes para que todos los
-              aficionados encuentren su lugar:
-            </p>
-            <ul>
-              <li>Baloncesto</li>
-              <li>Balonmano</li>
-              <li>Fútbol</li>
-              <li>Fútbol Sala</li>
-              <li>Hockey Línea</li>
-              <li>Rugby</li>
-              <li>Voleibol</li>
-            </ul>
-          </div>
-          <div>
-            <h2>Características de la Página</h2>
-            <ul>
-              <li>Calendarios individuales de cada equipo</li>
-              <li>Resultados de cada jornada</li>
-              <li>Clasificaciones actualizadas</li>
-              <li>Análisis de los objetivos de cada equipo</li>
-              <li>Eliminatorias de la copa</li>
-              <li>Competiciones europeas</li>
-            </ul>
-          </div>
-          <div>
-            <h2>Copa y Europa</h2>
-            <h5>Eliminatorias de la Copa</h5>
-            <p>
-              Sigue de cerca las eliminatorias de la Copa en cada deporte y
-              mantente informado sobre los equipos que luchan por el título.
-            </p>
-            <h5>Competiciones Europeas</h5>
-            <p>
-              Accede a la información de las competiciones europeas, con
-              detalles sobre los equipos y los partidos.
-            </p>
-          </div>
-          <div>
-            <h2>Sistemas de Ligas</h2>
-            <p>
-              Cada deporte tiene su propio sistema de liga con diferentes
-              niveles y estructuras. Te ofrecemos una descripción detallada de
-              cada uno de ellos, tanto femenino como masculino:
-            </p>
-            <h5>Baloncesto Silla de Ruedas</h5>
-            <p>
-              Liga BSR División de Honor, Liga BSR 1ª División, Liga BSR 2ª
-              División y Copa de Europa.
-            </p>
-            <h5>Baloncesto Femenino</h5>
-            <p>
-              Liga Femenina Endesa, Liga Femenina Challenge, Liga Femenina 2, 1ª
-              División Femenina, Euroliga Femenina y Eurocopa Femenina
-            </p>
-            <h5>Baloncesto Masculino</h5>
-            <p>
-              Liga ACB, Liga Primera FEB, Liga Segunda FEB, Liga EBA, 1ª División
-              Nacional, Euroliga y Eurocup.
-            </p>
-            <h5>Balonmano Femenino</h5>
-            <p>
-              Liga Guerrera Ibérdrola, División Honor Oro, División Honor Plata,
-              EHF Champions League y EHF European League.
-            </p>
-            <h5>Balonmano Masculino</h5>
-            <p>
-              Liga Asobal, División Honor Plata, 1ª División Nacional, 2ª
-              División Nacional, Competiciones Territoriales Autonómicas, EHF Champions League
-              y EHF European League.
-            </p>
-            <!--<h5>Fútbol Adaptado</h5>
-            <p>
-              Liga Genius.
-            </p>-->
-            <h5>Fútbol Femenino</h5>
-            <p>
-              Liga 1ª División Nacional, Liga 1ª Federación, Liga 2ª Federación,
-              Liga 3ª Federación, Liga Gonalpi, Liga Doble G y Liga de
-              Campeones.
-            </p>
-            <h5>Fútbol Masculino</h5>
-            <p>
-              Liga EA Sports, Liga Hypermotion, Liga 1ª Federación, Liga 2ª
-              Federación, Liga 3ª Federación, 1ª Div. Regional Aficionados, 1ª
-              Div. Provincial Aficionados, 2ª Div. Provincial Aficionados, 3ª
-              Div. Provincial Aficionados, Champions League, Europa League,
-              Conference League.
-            </p>
-            <h5>Fútbol Sala Femenino</h5>
-            <p>Actualmente no hay equipos de Valladolid en esta categoría.</p>
-            <h5>Fútbol Sala Masculino</h5>
-            <p>
-              Liga 1ª División, Liga 2ª División, Liga 2ª División B, Liga 3ª
-              División, Champions.
-            </p>
-            <h5>Hockey Línea Femenina</h5>
-            <p>
-              Liga Élite Iberdrola, Liga Oro Femenina, Liga Plata Femenina y
-              Copa de Europa.
-            </p>
-            <h5>Hockey Línea Masculino</h5>
-            <p>
-              Liga Élite Masculina, Liga Oro Masculina, Liga Plata Masculina y
-              Copa de Europa.
-            </p>
-            <h5>Rugby Femenino</h5>
-            <p>
-              División de Honor Femenina, División Honor B Femenina, Copa
-              Ibérica.
-            </p>
-            <h5>Rugby Masculino</h5>
-            <p>División Honor, División Honor B, Copa Ibérica.</p>
-            <h5>Voleibol Femenino</h5>
-            <p>SuperLiga Femenina, SuperLiga Femenina 2, 1ª División Femenina, 2ª División Femenina.</p>
-            <h5>Voleibol Masculino</h5>
-            <p>
-              Superliga Masculina, Superliga Masculina 2, 1ª División Masculina,
-              CEV Champions League, Challenge Cup.
-            </p>
-          </div>
-          <div>
-            <p>
-              ¡Explora y disfruta del deporte con nosotros! Estamos
-              comprometidos a ofrecerte la mejor experiencia deportiva en línea.
-              Si tienes alguna pregunta o sugerencia, no dudes en ponerte en
-              <a href="#contactanos-modal" id="contacto-link" class="text-decoration-none">contacto</a>
-              con nuestro equipo.
-            </p>
-          </div>
-        </div>
-      </div>
-      <div id="contactanos-modal" class="custom-modal contactanos-modal text-dark">
-        <!-- Contactanos -->
-        <div class="custom-modal-content contactanos-content">
-          <span class="custom-close" id="close-contactanos">&times;</span>
-          <h2 class="text-center fs-1 pb-3"><strong>Contáctanos</strong></h2>
-          <p class="fs-4 text-center">
-            Escribenos tus sugerencias, preguntas o alguna información adicional
-            que se nos haya pasado a nosotros. Para cualquier pregunta,
-            sugerencia o información adicional contacta con nosotros
-            directamente a nuestro gmail de la página
-            <a href="mailto:deportesdelaciudad26@gmail.com?subject=Mi consulta desde la página web deportesdelaciudad.es&body=Hola, me pongo en contacto con vosotros para......"
-              class="fs-5 text-center d-flex justify-content-center pt-3">deportesdelaciudad26@gmail.com</a>
-          </p>
-        </div>
-      </div>
-    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
       integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <!-- Bootstrap JavaScript Libraries -->

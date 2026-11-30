@@ -1,0 +1,119 @@
+{% extends "footer/base_footer.html" %}
+
+{% block title %}Sobre Nosotros | Deportes de la Ciudad Valladolid{% endblock %}
+{% block description %}Conoce Deportes de la Ciudad, el portal informativo dedicado a los resultados, clasificaciones y
+actualidad de los equipos deportivos de Valladolid.{% endblock %}
+
+{% block breadcrumb %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb ms-1">
+        <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.nosotros') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Nosotros</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.contactanos') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Contactanos</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.aviso_legal') }}"
+                class="text-white text-decoration-none text-analisis fs-6">Aviso Legal</a>
+        </li>
+        <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
+            Privacidad
+        </li>
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('secciones.cookies') }}"
+                class="text-decoration-none text-white text-analisis fs-6">Cookies</a>
+        </li>
+    </ol>
+</nav>
+{% endblock %}
+{% block contenido %}
+<main class="container-lg my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="bg-white border-0 rounded-4 shadow-lg text-dark p-4 p-md-5 w-100">
+                <h2 class="text-center fs-1 pb-3">
+                    <strong>Política de Privacidad</strong>
+                </h2>
+                <h3><strong>1. Responsable</strong></h3>
+                <p>
+                    El responsable de este sitio web es el titular indicado en el
+                    <strong>Aviso Legal</strong> de deportesdelaciudad.es.
+                </p>
+                <p>
+                    Para cualquier cuestión relacionada con la privacidad puede ponerse
+                    en contacto a través del correo electrónico:<a href="mailto:deportesdelaciudad26@gmail.com">
+                        deportesdelaciudad26@gmail.com</a>
+                </p>
+                <h3><strong>2. Recogida de datos personales</strong></h3>
+                <p>
+                    Actualmente, deportesdelaciudad.es es un sitio web de carácter
+                    informativo y no dispone de sistemas de registro de usuarios,
+                    cuentas personales, boletines de suscripción ni formularios
+                    destinados a recopilar y almacenar datos personales de los usuarios.
+                </p>
+                <p>
+                    Por tanto, el sitio web no solicita ni recopila directamente
+                    información personal de los usuarios para crear perfiles, cuentas o
+                    bases de datos de usuarios.
+                </p>
+                <h3><strong>3. Contacto por correo electrónico</strong></h3>
+                <p>
+                    El sitio web proporciona una dirección de correo electrónico para
+                    que los usuarios puedan realizar consultas, sugerencias o ponerse en
+                    contacto con el responsable del sitio.
+                </p>
+                <p>
+                    Si un usuario decide contactar voluntariamente por correo
+                    electrónico, los datos incluidos en dicho mensaje serán tratados
+                    únicamente con la finalidad de atender y responder a la consulta
+                    realizada.
+                </p>
+                <h3><strong>4. Cookies</strong></h3>
+                <p>
+                    El funcionamiento del sitio web puede requerir determinadas cookies
+                    técnicas o de sesión necesarias para prestar correctamente algunos
+                    servicios y facilitar la navegación.
+                </p>
+                <p>
+                    Para obtener información detallada sobre las cookies utilizadas en
+                    este sitio web, puede consultar nuestra
+                    <strong>Política de Cookies</strong>.
+                </p>
+                <h3><strong>5. Enlaces a terceros</strong></h3>
+                <p>
+                    Este sitio web puede contener enlaces a páginas web de terceros,
+                    deportesdelaciudad.es no es responsable de las políticas de
+                    privacidad ni del tratamiento de datos que realicen dichos sitios.
+                    Se recomienda consultar sus respectivas políticas de privacidad
+                    antes de facilitar cualquier información personal.
+                </p>
+                <h3><strong>6. Derechos de los usuarios</strong></h3>
+                <p>
+                    En caso de que una persona facilite voluntariamente datos personales
+                    mediante comunicación por correo electrónico, podrá ejercer los
+                    derechos que le correspondan conforme a la normativa aplicable,
+                    dirigiéndose a:
+                </p>
+                <p class="text-center">
+                    <a href="mailto:deportesdelaciudad26@gmail.com">
+                        deportesdelaciudad26@gmail.com</a>
+                </p>
+                <h3><strong>7. Actualización de la política</strong></h3>
+                <p>
+                    Esta Política de Privacidad podrá ser modificada cuando cambien las
+                    funcionalidades del sitio web, los servicios utilizados o la
+                    normativa aplicable.
+                </p>
+                <p><strong>Última actualización:</strong> 30/11/2026</p>
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
