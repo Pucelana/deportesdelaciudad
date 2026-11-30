@@ -5,34 +5,28 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>
-    {% block title %}Deportes de la Ciudad | Valladolid{% endblock %}
-  </title>
+   <title>{% block title %}Deportes de la Ciudad | Valladolid{% endblock %}</title>
+  
   <!-- SEO -->
-  <meta name="description"
-    content="{% block description %}Deportes de Valladolid: resultados, clasificaciones, calendarios, noticias y actualidad del fútbol, baloncesto, balonmano, rugby, hockey, voleibol y mucho más.{% endblock %}" />
-  <meta name="keywords"
-    content="{% block keywords %}deportes Valladolid, deporte Valladolid, resultados deportivos, clasificaciones, calendarios, fútbol Valladolid, baloncesto Valladolid, balonmano Valladolid{% endblock %}" />
+  <meta name="description" content="{% block description %}Información institucional y legal de Deportes de la Ciudad, portal deportivo de Valladolid.{% endblock %}" />
+  <meta name="keywords" content="{% block keywords %}deportes Valladolid, Deportes de la Ciudad, información legal, contacto{% endblock %}" />
   <meta name="author" content="Deportes de la Ciudad" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="{{ request.base_url }}" />
-  <!-- OPEN GRAPH -->
-  <meta property="og:title" content="{% block og_title %}Deportes de la Ciudad | Valladolid{% endblock %}" />
-  <meta property="og:description"
-    content="{% block og_description %}Deportes de Valladolid: resultados, clasificaciones, calendarios y actualidad deportiva.{% endblock %}" />
-  <meta property="og:image"
-    content="{% block og_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}" />
-  <meta property="og:url" content="{{ request.url }}" />
+  <link rel="canonical" href="{{ url_for(request.endpoint, _external=True) }}" />
+
+  <!-- OPEN GRAPH (hereda automáticamente title y description) -->
+  <meta property="og:title" content="{{ self.title() }}" />
+  <meta property="og:description" content="{{ self.description() }}" />
+  <meta property="og:image" content="https://deportesdelaciudad.es/static/img/logo-deportes2.webp" />
+  <meta property="og:url" content="{{ url_for(request.endpoint, _external=True) }}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Deportes de la Ciudad" />
 
   <!-- TWITTER -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{% block twitter_title %}Deportes de la Ciudad | Valladolid{% endblock %}" />
-  <meta name="twitter:description"
-    content="{% block twitter_description %}Deportes de Valladolid: resultados, clasificaciones, calendarios y actualidad deportiva.{% endblock %}" />
-  <meta name="twitter:image"
-    content="{% block twitter_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}" />
+  <meta name="twitter:title" content="{{ self.title() }}" />
+  <meta name="twitter:description" content="{{ self.description() }}" />
+  <meta name="twitter:image" content="https://deportesdelaciudad.es/static/img/logo-deportes2.webp" />
   <!-- PWA -->
   <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}" />
   <meta name="theme-color" content="#050505" />
