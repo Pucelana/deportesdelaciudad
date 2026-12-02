@@ -1149,3 +1149,104 @@ def supercopas_salvador_fem():
                             )
                         )
     )
+
+# SUPERCOPA IBERICA Salvador fem
+# Crear formulario para la supercopa
+@salvador_fem_route_bp.route('/admin/crear_supercopa_iberica_salvador_fem', methods=['GET', 'POST'])
+def crear_supercopa_iberica_salvador_fem():
+    if request.method == 'POST':
+        eliminatoria = request.form.get('eliminatoria')       
+        max_partidos = {
+            'final': 1
+        }.get(eliminatoria, 0)
+        num_partidos_str = request.form.get('num_partidos', '0').strip()
+        num_partidos = int(num_partidos_str) if num_partidos_str else 0
+        if num_partidos < 0 or num_partidos > max_partidos:
+            return "Número de partidos no válido"
+        for i in range(num_partidos):
+            partido = SupercopaIbericaSalvadorFem(
+                eliminatoria = eliminatoria,
+                fecha = request.form.get(f'fecha{i}', ''),
+                hora = request.form.get(f'hora{i}', ''),
+                local = request.form.get(f'local{i}', ''),
+                resultadoA = request.form.get(f'resultadoA{i}', ''),
+                resultadoB = request.form.get(f'resultadoB{i}', ''),
+                visitante = request.form.get(f'visitante{i}', '')
+            )
+            db.session.add(partido)
+        db.session.commit()
+        return redirect(url_for('salvador_fem_route_bp.ver_supercopa_iberica_salvador_fem'))
+    return render_template('admin/supercopaIberica/supercopa_iberica_salvador_fem.html')
+# Ver encuentros supercopa en Admin
+@salvador_fem_route_bp.route('/admin/supercopa_iberica_salvador_fem/')
+def ver_supercopa_iberica_salvador_fem():
+    eliminatorias = ['final']
+    datos_eliminatorias = {}
+    for eliminatoria in eliminatorias:
+        partidos = SupercopaIbericaSalvadorFem.query.filter_by(eliminatoria=eliminatoria).order_by(SupercopaIbericaSalvadorFem.orden).all()
+        datos_eliminatorias[eliminatoria] = partidos
+    return render_template('admin/supercopaIberica/supercopa_iberica_salvador_fem.html', datos_eliminatorias=datos_eliminatorias)
+# Modificar los partidos de la supercopa
+@salvador_fem_route_bp.route('/modificar_supercopa_iberica_salvador_fem/<string:eliminatoria>', methods=['GET', 'POST'])
+def modificar_supercopa_iberica_salvador_fem(eliminatoria):
+    if request.method == 'POST':
+        num_partidos = int(request.form.get('num_partidos', 0))
+        for i in range(num_partidos):
+            partido_id = request.form.get(f'partido_id{i}')
+            if not partido_id:
+                continue
+            partido_obj = SupercopaIbericaSalvadorFem.query.get(int(partido_id))
+            if not partido_obj:
+                continue
+            partido_obj.fecha = request.form.get(f'fecha{i}', '')
+            partido_obj.hora = request.form.get(f'hora{i}', '')
+            partido_obj.local = request.form.get(f'local{i}', '')
+            partido_obj.resultadoA = request.form.get(f'resultadoA{i}', '')
+            partido_obj.resultadoB = request.form.get(f'resultadoB{i}', '')
+            partido_obj.visitante = request.form.get(f'visitante{i}', '')
+            partido_obj.orden = i
+        # Commit para guardar los cambios
+        db.session.commit()
+        return redirect(url_for('salvador_fem_route_bp.ver_supercopa_iberica_salvador_fem'))
+    # Si el método es GET, retorna el flujo habitual (en este caso no es necesario cambiarlo)
+    return redirect(url_for('salvador_fem_route_bp.ver_supercopa_iberica_salvador_fem'))
+# Eliminar los partidos de la copa
+@salvador_fem_route_bp.route('/eliminar_supercopa_iberica_salvador_fem/<string:eliminatoria>', methods=['POST'])
+def eliminar_supercopa_iberica_salvador_fem(eliminatoria):
+    partidos = SupercopaIbericaSalvadorFem.query.filter_by(eliminatoria=eliminatoria).all()
+    for partido in partidos:
+        db.session.delete(partido)
+    db.session.commit()
+    return redirect(url_for('salvador_fem_route_bp.ver_supercopa_iberica_salvador_fem'))
+# Mostrar la supercopa del salvador
+@salvador_fem_route_bp.route('/copa_iberica_salvador_fem/')
+def copa_iberica_salvador_fem():
+    eliminatorias = ['final']
+    datos_supercopa = {}
+    for eliminatoria in eliminatorias:
+        partidos = SupercopaIbericaSalvadorFem.query.filter_by(eliminatoria=eliminatoria).all()
+        datos_supercopa[eliminatoria] = partidos   
+    partidos_schema = obtener_partidos_schema(datos_supercopa)    
+    return render_template('supercopasIberica/salvador_fem_supercopa_iberica.html', 
+                        datos_supercopa=datos_supercopa,
+                        breadcrumb=jsonld(schema_breadcrumb_equipo("salvador_fem")),
+                        schema_team=jsonld(
+                            schema_sports_team(
+                                "salvador_fem",
+                                "https://deportesdelaciudad.es/copa_iberica_salvador_fem/"
+                            )
+                        ),
+                        schema_competition=jsonld(
+                            schema_sports_competition(
+                                "salvador_fem",
+                                "https://deportesdelaciudad.es/copa_iberica_salvador_fem/"
+                            )
+                        ),
+                        schema_eventos=jsonld(
+                            schema_partidos(
+                                partidos_schema,
+                                "salvador_fem",
+                                "https://deportesdelaciudad.es/copa_iberica_salvador_fem/"
+                            )
+                        )
+    )    

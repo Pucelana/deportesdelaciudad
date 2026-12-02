@@ -1,539 +1,314 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="utf-8" />
 
-    <!-- SEO -->
-    <meta
-      name="description"
-      content="{% block description %}Información deportiva de Valladolid: resultados, clasificaciones, calendarios, análisis y actualidad de nuestros equipos.{% endblock %}"
-    />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta
-      name="keywords"
-      content="{% block keywords %}sistemas de competición, ascensos, descensos, playoffs, ligas deportivas, Copa del Rey, Copa de la Reina, deporte Valladolid{% endblock %}"
-    />
+  <!-- SEO -->
+  <meta name="description"
+    content="{% block description %}Información deportiva de Valladolid: resultados, clasificaciones, calendarios, análisis y actualidad de nuestros equipos.{% endblock %}" />
 
-    <meta name="author" content="Deportes de la Ciudad" />
-    <meta name="robots" content="index, follow" />
+  <meta name="keywords"
+    content="{% block keywords %}sistemas de competición, ascensos, descensos, playoffs, ligas deportivas, Copa del Rey, Copa de la Reina, deporte Valladolid{% endblock %}" />
 
-    <!-- URL CANÓNICA -->
-    <link rel="canonical" href="{{ request.url }}" />
+  <meta name="author" content="Deportes de la Ciudad" />
+  <meta name="robots" content="index, follow" />
 
-    <!-- OPEN GRAPH -->
-    <meta
-      property="og:title"
-      content="{% block og_title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}"
-    />
+  <!-- URL CANÓNICA -->
+  <link rel="canonical" href="{{ request.url }}" />
 
-    <meta
-      property="og:description"
-      content="{% block og_description %}Explicación de los sistemas de competición del deporte en Valladolid: ligas, ascensos, descensos, playoffs, copas y formatos de competición.{% endblock %}"
-    />
+  <!-- OPEN GRAPH -->
+  <meta property="og:title"
+    content="{% block og_title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}" />
 
-    <meta
-      property="og:image"
-      content="{% block og_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}"
-    />
+  <meta property="og:description"
+    content="{% block og_description %}Explicación de los sistemas de competición del deporte en Valladolid: ligas, ascensos, descensos, playoffs, copas y formatos de competición.{% endblock %}" />
 
-    <meta property="og:url" content="{{ request.url }}" />
+  <meta property="og:image"
+    content="{% block og_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}" />
 
-    <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ request.url }}" />
 
-    <meta property="og:site_name" content="Deportes de la Ciudad" />
+  <meta property="og:type" content="website" />
 
-    <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Deportes de la Ciudad" />
 
-    <!-- TWITTER / X -->
-    <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:locale" content="es_ES" />
 
-    <meta
-      name="twitter:title"
-      content="{% block twitter_title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}"
-    />
+  <!-- TWITTER / X -->
+  <meta name="twitter:card" content="summary_large_image" />
 
-    <meta
-      name="twitter:description"
-      content="{% block twitter_description %}Explicación de los sistemas de competición del deporte en Valladolid: ligas, ascensos, descensos, playoffs, copas y formatos de competición.{% endblock %}"
-    />
+  <meta name="twitter:title"
+    content="{% block twitter_title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}" />
 
-    <meta
-      name="twitter:image"
-      content="{% block twitter_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}"
-    />
+  <meta name="twitter:description"
+    content="{% block twitter_description %}Explicación de los sistemas de competición del deporte en Valladolid: ligas, ascensos, descensos, playoffs, copas y formatos de competición.{% endblock %}" />
 
-    <!-- FAVICON -->
-    <link
-      rel="icon"
-      href="{{ url_for('static', filename='img/logo-deportes2.webp') }}"
-    />
+  <meta name="twitter:image"
+    content="{% block twitter_image %}https://deportesdelaciudad.es/static/img/logo-deportes2.webp{% endblock %}" />
 
-    <link
-      rel="apple-touch-icon"
-      href="{{ url_for('static', filename='img/logo-deportes2.webp') }}"
-    />
+  <!-- FAVICON -->
+  <link rel="icon" href="{{ url_for('static', filename='img/logo-deportes2.webp') }}" />
 
-    <!-- PWA -->
-    <link
-      rel="manifest"
-      href="{{ url_for('static', filename='manifest.json') }}"
-    />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo-deportes2.webp') }}" />
 
-    <meta name="theme-color" content="#050505" />
+  <!-- PWA -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}" />
 
-    <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#050505" />
 
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
 
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    {% include 'includes/google_analytics.html' %}
-    <!-- GOOGLE ADSENSE -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2708543499191832" crossorigin="anonymous"></script>
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Dancing+Script:wght@400;700&family=Indie+Flower&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-capable" content="yes" />
 
-    <!-- BOOTSTRAP -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT"
-      crossorigin="anonymous"
-    />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  {% include 'includes/google_analytics.html' %}
+  <!-- GOOGLE ADSENSE -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2708543499191832"
+    crossorigin="anonymous"></script>
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Dancing+Script:wght@400;700&family=Indie+Flower&display=swap"
+    rel="stylesheet">
 
-    <!-- CSS PRINCIPAL -->
-    <link
-      href="{{ url_for('static', filename='css/estilo.min.css') }}"
-      rel="stylesheet"
-    />
-    <script type="application/ld+json">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- CSS PRINCIPAL -->
+  <link href="{{ url_for('static', filename='css/estilo.min.css') }}" rel="stylesheet" />
+  <script type="application/ld+json">
       {{ schema_web|safe }}
     </script>
 
-    {% block schema %}{% endblock %}
+  {% block schema %}{% endblock %}
 
-    {% block head %}{% endblock %}
+  {% block head %}{% endblock %}
 
-    <title>{% block title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}</title>
-    
-  </head>
-  <body class="body_secciones">
-    <section id="cabecera1" class="align-items-center sticky-top">
-      <header class="container-fluid d-none d-lg-block">
-        <!-- Cabecera Principal -->
-        <div class="row bg-menu-sistema shadow">
-          <div class="col-lg-9 col-md-9">
-            <nav class="navbar navbar-expand navbar-light">
-              <div class="container-fluid">
-                <a class="navbar-brand" href="#"></a>
-                <button
-                  class="navbar-toggler d-lg-none"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#collapsibleNavId"
-                  aria-controls="collapsibleNavId"
-                  aria-expanded="false"
-                  aria-label="Toggle navigation"
-                >
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="collapsibleNavId">
-                  <ul class="navbar-nav me-auto mt-2 mt-lg-0">
-                    <li class="nav-item">
-                      <a
-                        class="nav-link active text-white fw-bold text-menu-seccion"
-                        href="/"
-                        aria-current="page"
-                      ></a>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Baloncesto</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/uemc"
-                          >CBC Valladolid</a
-                        >
-                        <a class="dropdown-item" href="/seccion/ponce"
-                          >Pucela Basket</a
-                        >
-                        <!--<a class="dropdown-item" href="/seccion/cdsi_vall"
+  <title>{% block title %}Sistemas de competición | Deportes de la Ciudad{% endblock %}</title>
+
+</head>
+
+<body class="body_secciones">
+  <section id="cabecera1" class="align-items-center sticky-top">
+    <header class="container-fluid d-none d-lg-block">
+      <!-- Cabecera Principal -->
+      <div class="row bg-menu-sistema shadow">
+        <div class="col-lg-9 col-md-9">
+          <nav class="navbar navbar-expand navbar-light">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#"></a>
+              <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="collapsibleNavId">
+                <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link active text-white fw-bold text-menu-seccion" href="/" aria-current="page"></a>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Baloncesto</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/uemc">CBC Valladolid</a>
+                      <a class="dropdown-item" href="/seccion/ponce">Pucela Basket</a>
+                      <!--<a class="dropdown-item" href="/seccion/cdsi_vall"
                           >CDSI Valladolid</a
                         >-->
-                        <a class="dropdown-item" href="/seccion/aliados"
-                          >BSR Valladolid</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Balonmano</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/aula"
-                          >Aula Valladolid</a
-                        >
-                        <a class="dropdown-item" href="/seccion/recoletas"
-                          >Atl. Valladolid</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Fútbol</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/valladolid"
-                          >Real Valladolid</a
-                        >
-                        <a class="dropdown-item" href="/seccion/promesas"
-                          >RV Promesas</a
-                        >
-                        <a class="dropdown-item" href="/seccion/tordesillas"
-                          >Atl.Tordesillas</a
-                        >
-                        <a class="dropdown-item" href="/seccion/rv_femenino"
-                          >RV Femenino</a
-                        >
-                        <a class="dropdown-item" href="/seccion/parquesol"
-                          >CD Parquesol</a
-                        >
-                        <a class="dropdown-item" href="/seccion/vallad_genius"
-                          >Real ValladoliDi</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Fútbol-Sala</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/galvan"
-                          > Valladolid Tierno Galván</a
-                        >
-                        <a class="dropdown-item" href="/seccion/vall_sala"
-                          >Valladolid Sport Sala</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Hockey</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/caja"
-                          >CPLV Caja Rural</a
-                        >
-                        <a class="dropdown-item" href="/seccion/panteras"
-                          >Panteras Caja Rural</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Rugby</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/vrac">VRAC</a>
-                        <a class="dropdown-item" href="/seccion/salvador"
-                          >El Salvador</a
-                        >
-                        <a class="dropdown-item" href="/seccion/salvador_fem"
-                          >El Salvador Fem.</a
-                        >
-                      </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                      <a
-                        class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                        href="#"
-                        id="dropdownId"
-                        data-bs-toggle="dropdown"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        >Voley</a
-                      >
-                      <div class="dropdown-menu" aria-labelledby="dropdownId">
-                        <a class="dropdown-item" href="/seccion/vcv"
-                          >Universidad VCV</a
-                        >
-                        <a class="dropdown-item" href="/seccion/san_jose"
-                          >CD San Jose</a
-                        >
-                      </div>
-                    </li>
-                  </ul>
-                </div>
+                      <a class="dropdown-item" href="/seccion/aliados">BSR Valladolid</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Balonmano</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/aula">Aula Valladolid</a>
+                      <a class="dropdown-item" href="/seccion/recoletas">Atl. Valladolid</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Fútbol</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/valladolid">Real Valladolid</a>
+                      <a class="dropdown-item" href="/seccion/promesas">RV Promesas</a>
+                      <a class="dropdown-item" href="/seccion/tordesillas">Atl.Tordesillas</a>
+                      <a class="dropdown-item" href="/seccion/rv_femenino">RV Femenino</a>
+                      <a class="dropdown-item" href="/seccion/parquesol">CD Parquesol</a>
+                      <a class="dropdown-item" href="/seccion/vallad_genius">Real ValladoliDi</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Fútbol-Sala</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/galvan"> Valladolid Tierno Galván</a>
+                      <a class="dropdown-item" href="/seccion/vall_sala">Valladolid Sport Sala</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Hockey</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/caja">CPLV Caja Rural</a>
+                      <a class="dropdown-item" href="/seccion/panteras">Panteras Caja Rural</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Rugby</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/vrac">VRAC</a>
+                      <a class="dropdown-item" href="/seccion/salvador">El Salvador</a>
+                      <a class="dropdown-item" href="/seccion/salvador_fem">El Salvador Fem.</a>
+                    </div>
+                  </li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                      data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Voley</a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownId">
+                      <a class="dropdown-item" href="/seccion/vcv">Universidad VCV</a>
+                      <a class="dropdown-item" href="/seccion/san_jose">CD San Jose</a>
+                    </div>
+                  </li>
+                </ul>
               </div>
-            </nav>
-          </div>
-          <!--<div class="col-lg-3 col-md-3">
+            </div>
+          </nav>
+        </div>
+        <!--<div class="col-lg-3 col-md-3">
             <img src="/static/img/logo-deportes2.png" class="img-fluid logo-footer" alt="deportesdelaciudad">
           </div>-->
-        </div>
-      </header>
-      <!--Fin header1-->
-    </section>
-    <nav aria-label="breadcrumb">{% block nav %} {% endblock %}</nav>
-    <header class="container-fluid d-lg-none d-md-block bg-menu-sistema">
-      <section
-        id="cabecera1"
-        class="d-flex justify-content-around align-items-center"
-      >
-        <nav class="navbar navbar-expand-lg navbar-light">
-          <div class="container-fluid">
-            <a class="navbar-brand" href="#"></a>
-            <button
-              class="navbar-toggler"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#navbarNavDropdown"
-              aria-controls="navbarNavDropdown"
-              aria-expanded="false"
-              aria-label="Toggle navigation"
-            >
-              <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNavDropdown">
-              <ul class="navbar-nav">
-                <li class="nav-item">
-                  <a
-                    class="nav-link active fs-5 text-white fw-bold text-menu-seccion"
-                    href="/"
-                    aria-current="page"
-                  ></a>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Baloncesto</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/uemc"
-                      >CBC Valladolid</a
-                    >
-                    <a class="dropdown-item" href="/seccion/ponce"
-                      >Pucela Basket</a
-                    >
-                    <!--<a class="dropdown-item" href="/seccion/cdsi_vall"
+      </div>
+    </header>
+    <!--Fin header1-->
+  </section>
+  <nav aria-label="breadcrumb">{% block nav %} {% endblock %}</nav>
+  <header class="container-fluid d-lg-none d-md-block bg-menu-sistema">
+    <section id="cabecera1" class="d-flex justify-content-around align-items-center">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#"></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active fs-5 text-white fw-bold text-menu-seccion" href="/" aria-current="page"></a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Baloncesto</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/uemc">CBC Valladolid</a>
+                  <a class="dropdown-item" href="/seccion/ponce">Pucela Basket</a>
+                  <!--<a class="dropdown-item" href="/seccion/cdsi_vall"
                       >CDSI Valladolid</a
                     >-->
-                    <a class="dropdown-item" href="/seccion/aliados"
-                      >BSR Valladolid</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Balonmano</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/aula"
-                      >Aula Valladolid</a
-                    >
-                    <a class="dropdown-item" href="/seccion/recoletas"
-                      >Atl. Valladolid</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Fútbol</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/valladolid"
-                      >Real Valladolid</a
-                    >
-                    <a class="dropdown-item" href="/seccion/promesas"
-                      >RV Promesas</a
-                    >
-                    <a class="dropdown-item" href="/seccion/tordesillas"
-                          >Atl.Tordesillas</a
-                        >
-                    <a class="dropdown-item" href="/seccion/rv_femenino"
-                      >RV Femenino</a
-                    >
-                    <a class="dropdown-item" href="/seccion/parquesol"
-                      >CD Parquesol</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Fútbol-Sala</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/galvan"
-                      >Valladolid Tierno Galván</a
-                    >
-                    <a class="dropdown-item" href="/seccion/vall_sala"
-                      >Valladolid Sport Sala</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Hockey</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/caja"
-                      >CPLV Caja Rural</a
-                    >
-                    <a class="dropdown-item" href="/seccion/panteras"
-                      >Panteras Caja Rural</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Rugby</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/vrac">VRAC</a>
-                    <a class="dropdown-item" href="/seccion/salvador"
-                      >El Salvador</a
-                    >
-                    <a class="dropdown-item" href="/seccion/salvador_fem"
-                      >El Salvador Femenino</a
-                    >
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
-                  <a
-                    class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion"
-                    href="#"
-                    id="dropdownId"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    >Voley</a
-                  >
-                  <div class="dropdown-menu" aria-labelledby="dropdownId">
-                    <a class="dropdown-item" href="/seccion/vcv"
-                      >Univ. Valladolid</a
-                    >
-                    <a class="dropdown-item" href="/seccion/san_jose"
-                      >CD San Jose</a
-                    >
-                  </div>
-                </li>
-              </ul>
-            </div>
+                  <a class="dropdown-item" href="/seccion/aliados">BSR Valladolid</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Balonmano</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/aula">Aula Valladolid</a>
+                  <a class="dropdown-item" href="/seccion/recoletas">Atl. Valladolid</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Fútbol</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/valladolid">Real Valladolid</a>
+                  <a class="dropdown-item" href="/seccion/promesas">RV Promesas</a>
+                  <a class="dropdown-item" href="/seccion/tordesillas">Atl.Tordesillas</a>
+                  <a class="dropdown-item" href="/seccion/rv_femenino">RV Femenino</a>
+                  <a class="dropdown-item" href="/seccion/parquesol">CD Parquesol</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Fútbol-Sala</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/galvan">Valladolid Tierno Galván</a>
+                  <a class="dropdown-item" href="/seccion/vall_sala">Valladolid Sport Sala</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Hockey</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/caja">CPLV Caja Rural</a>
+                  <a class="dropdown-item" href="/seccion/panteras">Panteras Caja Rural</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Rugby</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/vrac">VRAC</a>
+                  <a class="dropdown-item" href="/seccion/salvador">El Salvador</a>
+                  <a class="dropdown-item" href="/seccion/salvador_fem">El Salvador Femenino</a>
+                </div>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle fw-bold text-white text-menu-seccion" href="#" id="dropdownId"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Voley</a>
+                <div class="dropdown-menu" aria-labelledby="dropdownId">
+                  <a class="dropdown-item" href="/seccion/vcv">Univ. Valladolid</a>
+                  <a class="dropdown-item" href="/seccion/san_jose">CD San Jose</a>
+                </div>
+              </li>
+            </ul>
           </div>
-        </nav>
-        <div>
-          <img
-            src="/static/img/logo-deportes2.webp"
-            class="img-fluid logo-footer"
-            alt="deportesdelaciudad"
-          />
         </div>
-      </section>
-    </header>
-    <!-- Fin header 2 -->
-    <main class="container-lg mb-3">{% block contenido %} {% endblock %}</main>
-    <footer class="container-fluid mt-auto footer-seccion py-3">
-      <div class="container-lg">
-        <!-- REDES SOCIALES -->
-        <div class="footer-redes text-center mb-3">
-          <h5 class="fw-bold text-menu-seccion text-white mb-2">Síguenos</h5>
-          <div class="redes-iconos">
-            <a href="{{ SOCIAL.facebook }}" class="red-social" aria-label="Facebook">
-              <i class="bi bi-facebook text-white"></i>
-            </a>
-            <a href="{{ SOCIAL.instagram }}" class="red-social" aria-label="Instagram">
-              <i class="bi bi-instagram text-white"></i>
-            </a>
-            <!--<a href="#" class="red-social" aria-label="TikTok">
+      </nav>
+      <div>
+        <img src="/static/img/logo-deportes2.webp" class="img-fluid logo-footer" alt="deportesdelaciudad" />
+      </div>
+    </section>
+  </header>
+  <!-- Fin header 2 -->
+  <main class="container-lg mb-3">{% block contenido %} {% endblock %}</main>
+  <footer class="container-fluid mt-auto footer-seccion py-3">
+    <div class="container-lg">
+      <!-- REDES SOCIALES -->
+      <div class="footer-redes text-center mb-3">
+        <h5 class="fw-bold text-menu-seccion text-white mb-2">Síguenos</h5>
+        <div class="redes-iconos">
+          <a href="{{ SOCIAL.facebook }}" class="red-social" aria-label="Facebook">
+            <i class="bi bi-facebook text-white"></i>
+          </a>
+          <a href="{{ SOCIAL.instagram }}" class="red-social" aria-label="Instagram">
+            <i class="bi bi-instagram text-white"></i>
+          </a>
+          <!--<a href="#" class="red-social" aria-label="TikTok">
                     <i class="bi bi-tiktok"></i>
                 </a>-->
-            <a href="{{ SOCIAL.whatsapp }}" class="red-social" aria-label="Whatsapp">
-              <i class="bi bi-whatsapp text-white"></i>
-            </a>
-            <a href="{{ SOCIAL.threads }}" class="red-social" aria-label="Threads">
-              <i class="bi bi-threads text-white"></i>
-            </a>
-            <!--<a href="#" class="red-social" aria-label="YouTube">
+          <a href="{{ SOCIAL.whatsapp }}" class="red-social" aria-label="Whatsapp">
+            <i class="bi bi-whatsapp text-white"></i>
+          </a>
+          <a href="{{ SOCIAL.threads }}" class="red-social" aria-label="Threads">
+            <i class="bi bi-threads text-white"></i>
+          </a>
+          <!--<a href="#" class="red-social" aria-label="YouTube">
                     <i class="bi bi-youtube"></i>
                 </a>-->
-          </div>
         </div>
-        <!-- PATROCINADORES -->
-        <!--<div class="footer-patrocinadores text-center mb-3">
+      </div>
+      <!-- PATROCINADORES -->
+      <!--<div class="footer-patrocinadores text-center mb-3">
             <h5 class="fw-bold text-menu-seccion mb-3">
                 Patrocinadores
             </h5>
@@ -550,58 +325,52 @@
                 ->
             </div>
         </div>-->
-        <!-- SEPARADOR -->
-        <div class="footer-separador mb-2"></div>
-        <!-- INFORMACIÓN -->
-        <div class="row align-items-center">
-          <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center mb-2 mb-lg-0">
-            <h4 class="text-white text-footer fw-bold mb-0">
-              deportesdelaciudad &copy; 2026
-            </h4>
-          </div>
-          <div class="col-12 col-lg-7 d-flex flex-wrap justify-content-center align-items-center mb-2 mb-lg-0">
-            <a href="{{ url_for('secciones.nosotros') }}" class="text-decoration-none">
-              <h5 class="text-white text-footer ms-1 mb-1">Nosotros -</h5>
-            </a>
-            <a href="{{ url_for('secciones.contactanos') }}" id="contactanos-link" class="text-decoration-none">
-              <h5 class="text-white ms-1 mb-1">Contáctanos -</h5>
-            </a>
-            <a href="{{ url_for('secciones.aviso_legal') }}" id="aviso-legal-link" class="text-decoration-none">
-              <h5 class="text-white text-footer ms-1 mb-1">Aviso legal -</h5>
-            </a>
-            <a href="{{ url_for('secciones.privacidad') }}" id="politica-privacidad-link" class="text-decoration-none">
-              <h5 class="text-white text-footer ms-1 mb-1">Privacidad -</h5>
-            </a>
-            <a href="{{ url_for('secciones.cookies') }}" id="politica-cookies-link" class="text-decoration-none">
-              <h5 class="text-white text-footer ms-1 mb-1">Cookies</h5>
-            </a>
-          </div>
-          <div class="col-12 col-lg-2 d-flex justify-content-center align-items-center">
-            <img src="{{ url_for('static', filename='img/logo-deportes2.webp') }}" class="img-fluid logo-footer"
-              alt="Deportes de la Ciudad" />
-          </div>
+      <!-- SEPARADOR -->
+      <div class="footer-separador mb-2"></div>
+      <!-- INFORMACIÓN -->
+      <div class="row align-items-center">
+        <div class="col-12 col-lg-3 d-flex justify-content-center align-items-center mb-2 mb-lg-0">
+          <h4 class="text-white text-footer fw-bold mb-0">
+            deportesdelaciudad &copy; 2026
+          </h4>
+        </div>
+        <div class="col-12 col-lg-7 d-flex flex-wrap justify-content-center align-items-center mb-2 mb-lg-0">
+          <a href="{{ url_for('secciones.nosotros') }}" class="text-decoration-none">
+            <h5 class="text-white text-footer ms-1 mb-1">Nosotros -</h5>
+          </a>
+          <a href="{{ url_for('secciones.contactanos') }}" id="contactanos-link" class="text-decoration-none">
+            <h5 class="text-white ms-1 mb-1">Contáctanos -</h5>
+          </a>
+          <a href="{{ url_for('secciones.aviso_legal') }}" id="aviso-legal-link" class="text-decoration-none">
+            <h5 class="text-white text-footer ms-1 mb-1">Aviso legal -</h5>
+          </a>
+          <a href="{{ url_for('secciones.privacidad') }}" id="politica-privacidad-link" class="text-decoration-none">
+            <h5 class="text-white text-footer ms-1 mb-1">Privacidad -</h5>
+          </a>
+          <a href="{{ url_for('secciones.cookies') }}" id="politica-cookies-link" class="text-decoration-none">
+            <h5 class="text-white text-footer ms-1 mb-1">Cookies</h5>
+          </a>
+        </div>
+        <div class="col-12 col-lg-2 d-flex justify-content-center align-items-center">
+          <img src="{{ url_for('static', filename='img/logo-deportes2.webp') }}" class="img-fluid logo-footer"
+            alt="Deportes de la Ciudad" />
         </div>
       </div>
-    </footer>
-    <script
-      src="https://code.jquery.com/jquery-3.7.1.min.js"
-      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-      crossorigin="anonymous"
-    ></script>
-    <!-- Bootstrap JavaScript Libraries -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
-      integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js"
-      integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz"
-      crossorigin="anonymous"
-    ></script>
-    <script src="/static/js/script.js"></script>
-    <!--<script src="/static/js/slide.js"></script>-->
-    <script src="/static/js/tab-pane.js"></script>
-    {% block scripts %} {% endblock %}
-  </body>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+    integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js"
+    integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz"
+    crossorigin="anonymous"></script>
+  <script src="/static/js/script.js"></script>
+  <!--<script src="/static/js/slide.js"></script>-->
+  <script src="/static/js/tab-pane.js"></script>
+  {% block scripts %} {% endblock %}
+</body>
+
 </html>
