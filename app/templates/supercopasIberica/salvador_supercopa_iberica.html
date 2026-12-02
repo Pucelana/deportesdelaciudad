@@ -1,4 +1,4 @@
-{% extends "supercopas/base_supercopa.html" %} 
+{% extends "supercopas/base_supercopa.html" %}
 {% block title %}SuperCopaIberica - CR El Salvador{% endblock %}
 
 {% block description %}
@@ -45,80 +45,114 @@ Final de CR El Salvador.
         </h3>
 
         <small class="texto-intro-historial">
-            Consulta el encuentro de la Supercopa Iberica que disputará el CR CR El Salvador, con su fecha, horario y resultado.
+            Consulta el encuentro de la Supercopa Iberica que disputará el CR CR El Salvador, con su fecha, horario y
+            resultado.
         </small>
     </div>
 
     {% if ns.hay_partidos %}
 
     <!-- PARTIDO -->
+    <!-- PARTIDOS -->
     <div class="d-flex justify-content-center">
         <div class="card tabla_copa mt-2" style="width: 70rem;">
             <div class="card-body">
 
-                <div class="row table-responsive">
-                    <div class="col-12">
+                {% for ronda, partidos in datos_supercopa.items() %}
+                {% if partidos %}
 
-                        {% for ronda, partidos in datos_supercopa.items() %}
-                        {% if partidos %}
+                <div>
+                    <p class="text-center fw-bold text-white fs-3">
+                        {{ ronda|capitalize }}
+                    </p>
 
-                        <div>
-                            <p class="text-center fw-bold text-white fs-3">
-                                {{ ronda|capitalize }}
-                            </p>
+                    <!-- ESCRITORIO -->
+                    <div class="d-none d-md-block">
+                        <div class="table-responsive">
+                            <table class="table border-secondary">
+                                {% for partido in partidos %}
+                                <tr class="text-center">
 
-                            <div class="text-center">
-                                <table class="table border-secondary">
+                                    <td class="text-muted fw-bold">
+                                        {{ partido.fecha }}
+                                    </td>
 
-                                    {% for partido in partidos %}
-                                    <tr class="text-center">
+                                    <td class="text-muted fw-bold">
+                                        {{ partido.hora }}
+                                    </td>
 
-                                        <td class="text-muted fw-bold">
-                                            {{ partido.fecha }}
-                                        </td>
+                                    <td class="text-center equipo-mobile fs-5">
+                                        {{ partido.local }}
+                                    </td>
 
-                                        <td class="text-muted fw-bold">
-                                            {{ partido.hora }}
-                                        </td>
+                                    <td class="text-center resultado-mobile fw-bold fs-5">
+                                        {% if partido.resultadoA is not none %}
+                                        {{ partido.resultadoA }}
+                                        {% else %}
+                                        -
+                                        {% endif %}
+                                    </td>
 
-                                        <td
-                                            class="text-center equipo-mobile fs-5 {% if partido.resultadoA is not none and partido.resultadoB is not none and partido.resultadoA|int > partido.resultadoB|int %}text-dark{% endif %}">
-                                            {{ partido.local }}
-                                        </td>
+                                    <td class="text-center resultado-mobile fw-bold fs-5">
+                                        {% if partido.resultadoB is not none %}
+                                        {{ partido.resultadoB }}
+                                        {% else %}
+                                        -
+                                        {% endif %}
+                                    </td>
 
-                                        <td class="text-center resultado-mobile fw-bold fs-5">
-                                            {% if partido.resultadoA is not none %}
-                                            {{ partido.resultadoA }}
-                                            {% else %}
-                                            -
-                                            {% endif %}
-                                        </td>
+                                    <td class="text-center equipo-mobile fs-5">
+                                        {{ partido.visitante }}
+                                    </td>
 
-                                        <td class="text-center resultado-mobile fw-bold fs-5">
-                                            {% if partido.resultadoB is not none %}
-                                            {{ partido.resultadoB }}
-                                            {% else %}
-                                            -
-                                            {% endif %}
-                                        </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                        </div>
+                    </div>
 
-                                        <td
-                                            class="text-center equipo-mobile fs-5 {% if partido.resultadoA is not none and partido.resultadoB is not none and partido.resultadoA|int < partido.resultadoB|int %}text-dark{% endif %}">
-                                            {{ partido.visitante }}
-                                        </td>
+                    <!-- MÓVIL -->
+                    <div class="d-md-none cards-mobile">
+                        {% for partido in partidos %}
+                        <div class="card partido-mobile mb-2">
+                            <div class="card-body text-center">
 
-                                    </tr>
-                                    {% endfor %}
+                                <small class="text-muted fw-bold">
+                                    {{ partido.fecha }}
+                                    {% if partido.hora %} - {{ partido.hora }}{% endif %}
+                                </small>
 
-                                </table>
+                                <div class="equipo-mobile">
+                                    {{ partido.local }}
+                                </div>
+
+                                <div class="resultado-mobile fw-bold">
+                                    {% if partido.resultadoA is not none %}
+                                    {{ partido.resultadoA }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                    -
+                                    {% if partido.resultadoB is not none %}
+                                    {{ partido.resultadoB }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </div>
+
+                                <div class="equipo-mobile">
+                                    {{ partido.visitante }}
+                                </div>
+
                             </div>
                         </div>
-
-                        {% endif %}
                         {% endfor %}
-
                     </div>
+
                 </div>
+
+                {% endif %}
+                {% endfor %}
 
             </div>
         </div>
