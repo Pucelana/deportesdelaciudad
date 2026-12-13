@@ -719,11 +719,6 @@ def crear_grupo_aliados():
     fase = request.form.get('fase')
 
     if not nombre or not fase:
-        flash(
-            'Debes indicar el grupo y la fase.',
-            'warning'
-        )
-
         return redirect(
             url_for(
                 'aliados_route_bp.grupos_aliados'
@@ -737,11 +732,6 @@ def crear_grupo_aliados():
     ).first()
 
     if existe:
-        flash(
-            'Ese grupo ya existe.',
-            'warning'
-        )
-
         return redirect(
             url_for(
                 'aliados_route_bp.grupos_aliados'
@@ -755,12 +745,6 @@ def crear_grupo_aliados():
 
     db.session.add(grupo)
     db.session.commit()
-
-    flash(
-        f'Grupo {nombre} creado correctamente.',
-        'success'
-    )
-
     return redirect(
         url_for(
             'aliados_route_bp.grupos_aliados'
@@ -773,11 +757,6 @@ def crear_equipo_grupo_aliados():
     equipo = request.form.get('equipo', '').strip()
 
     if not grupo_id or not equipo:
-        flash(
-            'Debes indicar un equipo.',
-            'warning'
-        )
-
         return redirect(
             url_for(
                 'aliados_route_bp.grupos_aliados'
@@ -788,11 +767,6 @@ def crear_equipo_grupo_aliados():
 
     # No permitir más de 8 equipos
     if len(grupo.equipos) >= 8:
-        flash(
-            'Este grupo ya tiene 8 equipos.',
-            'warning'
-        )
-
         return redirect(
             url_for(
                 'aliados_route_bp.grupos_aliados'
@@ -806,11 +780,6 @@ def crear_equipo_grupo_aliados():
     ).first()
 
     if existe:
-        flash(
-            'Ese equipo ya está en este grupo.',
-            'warning'
-        )
-
         return redirect(
             url_for(
                 'aliados_route_bp.grupos_aliados'
@@ -824,12 +793,6 @@ def crear_equipo_grupo_aliados():
 
     db.session.add(nuevo_equipo)
     db.session.commit()
-
-    flash(
-        f'{equipo} añadido al Grupo {grupo.nombre}.',
-        'success'
-    )
-
     return redirect(
         url_for(
             'aliados_route_bp.grupos_aliados'
@@ -841,10 +804,6 @@ def eliminar_equipo_grupo_aliados(id):
     equipo = AliadosGrupoEquipo.query.get_or_404(id)
     db.session.delete(equipo)
     db.session.commit()
-    flash(
-        'Equipo eliminado del grupo.',
-        'success'
-    )
     return redirect(url_for('aliados_route_bp.grupos_aliados')
     )
 #Eliminar grupos
@@ -855,12 +814,6 @@ def eliminar_grupo_aliados(id):
 
     db.session.delete(grupo)
     db.session.commit()
-
-    flash(
-        f'Grupo {grupo.nombre} eliminado correctamente.',
-        'success'
-    )
-
     return redirect(
         url_for(
             'aliados_route_bp.grupos_aliados'
