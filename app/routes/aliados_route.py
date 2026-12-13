@@ -867,40 +867,62 @@ def eliminar_grupo_aliados(id):
         )
     )
 #Ver clasificación público
+
 @aliados_route_bp.route('/equipos_basket/clasifi_aliados')
 def clasifi_analisis_aliados():
     # DATOS DE LA TEMPORADA ACTIVA
     data = obtener_datos_aliados()
+
     # OBTENER GRUPOS
-    grupo_a = AliadosGrupo.query.filter_by(nombre="A").first()
-    grupo_b = AliadosGrupo.query.filter_by(nombre="B").first()
-    grupo_oro = AliadosGrupo.query.filter_by(nombre="Oro", fase="segunda_fase").first()
-    grupo_plata = AliadosGrupo.query.filter_by(nombre="Plata", fase="segunda_fase").first()
+    grupo_a = AliadosGrupo.query.filter_by(
+        nombre="A",
+        fase="Primera fase"
+    ).first()
+
+    grupo_b = AliadosGrupo.query.filter_by(
+        nombre="B",
+        fase="Primera fase"
+    ).first()
+
+    grupo_oro = AliadosGrupo.query.filter_by(
+        nombre="Oro",
+        fase="Segunda fase"
+    ).first()
+
+    grupo_plata = AliadosGrupo.query.filter_by(
+        nombre="Plata",
+        fase="Segunda fase"
+    ).first()
+
     equipos_a = []
     equipos_b = []
     equipos_oro = []
     equipos_plata = []
-    
+
     if grupo_a:
         equipos_a = [
             equipo.equipo
             for equipo in grupo_a.equipos
         ]
+
     if grupo_b:
         equipos_b = [
             equipo.equipo
             for equipo in grupo_b.equipos
         ]
+
     if grupo_oro:
         equipos_oro = [
             equipo.equipo
             for equipo in grupo_oro.equipos
         ]
+
     if grupo_plata:
         equipos_plata = [
             equipo.equipo
             for equipo in grupo_plata.equipos
-        ]    
+        ]
+
     # GENERAR CLASIFICACIONES
     clasificacion_grupo_a = generar_clasificacion_grupo_aliados(
         data,
@@ -913,22 +935,26 @@ def clasifi_analisis_aliados():
         equipos_b,
         fase="primera_fase"
     )
+
     clasificacion_grupo_oro = generar_clasificacion_grupo_aliados(
         data,
         equipos_oro,
         fase="segunda_fase"
     )
+
     clasificacion_grupo_plata = generar_clasificacion_grupo_aliados(
         data,
         equipos_plata,
         fase="segunda_fase"
     )
+
     # PARTIDOS DEL PLAY-IN
     partidos_play_in = []
 
     for jornada in data:
         if jornada['fase'] == 'play_in':
             partidos_play_in.extend(jornada['partidos'])
+
     # RENDER
     return render_template(
         'equipos_vall/clasif_aliados.html',
@@ -957,6 +983,7 @@ def clasifi_analisis_aliados():
             )
         )
     )
+
 #Genera las clasificaciones    
 def generar_clasificacion_grupo_aliados(data, equipos_grupo, fase=None):
     clasificacion = {}
