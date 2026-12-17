@@ -14,7 +14,9 @@
   <meta name="keywords"
     content="{% block keywords %}deportes Valladolid, deporte Valladolid, resultados deportivos, clasificaciones, calendarios, fútbol Valladolid, baloncesto Valladolid, balonmano Valladolid{% endblock %}" />
   <meta name="author" content="Deportes de la Ciudad" />
+  {% block meta_robots %}
   <meta name="robots" content="index, follow" />
+  {% endblock %}
   <link rel="canonical" href="{{ request.base_url }}" />
   <!-- OPEN GRAPH -->
   <meta property="og:title" content="{% block og_title %}Deportes de la Ciudad | Valladolid{% endblock %}" />
@@ -307,25 +309,8 @@
                       Resumen Jornada
                     </a>
                   </li>
-                  <!--<li>
-                      <a class="dropdown-item" href="#">
-                        VCV Vacceas
-                      </a>
-                    </li>
-                    <li>
-                      <a class="dropdown-item" href="#">
-                        Valcyl VCV
-                      </a>
-                    </li>
-
-                    <li>
-                      <a class="dropdown-item" href="#">
-                        CD San José
-                      </a>
-                    </li>
-                  </ul>-->
+                </ul>
               </li>
-            </ul>
           </div>
         </nav>
         <!-- RRSS -->
@@ -677,16 +662,25 @@
 
         <!-- Párrafo 1: Siempre visible -->
         <p class="small mb-2">
-          En <strong>Deportes de la Ciudad</strong> seguimos cada fin de semana la actualidad competitiva de los principales clubes y equipos de Valladolid y su provincia. Desde el fútbol profesional y semiprofesional con el Real Valladolid, RV Promesas, Atlético Tordesillas, RV Femenino y CD Parquesol, hasta la élite nacional del balonmano con el Recoletas Atlético Valladolid y el Aula Valladolid.
+          En <strong>Deportes de la Ciudad</strong> seguimos cada fin de semana la actualidad competitiva de los
+          principales clubes y equipos de Valladolid y su provincia. Desde el fútbol profesional y semiprofesional con
+          el Real Valladolid, RV Promesas, Atlético Tordesillas, RV Femenino y CD Parquesol, hasta la élite nacional del
+          balonmano con el Recoletas Atlético Valladolid y el Aula Valladolid.
         </p>
 
         <!-- Párrafos 2 y 3: Ocultos hasta que pulsen "Leer más" -->
         <div class="collapse" id="textoPortadaExtra">
           <p class="small mb-2">
-            Nuestra cobertura abarca también el baloncesto vallisoletano con el CBC Valladolid, Pucela Basket y el BSR Valladolid en baloncesto en silla de ruedas, además de disciplinas con enorme tradición en nuestra ciudad como el rugby (VRAC Quesos Entrepinares, CR El Salvador, El Salvador R.C), el hockey línea (CPLV Caja Rural y CPLV Panteras), el voleibol (Universidad VCV, VCV Vacceas, Valcyl VCV y CD San José) y el fútbol sala (Valladolid Tierno Galván y Valladolid Sport Sala).
+            Nuestra cobertura abarca también el baloncesto vallisoletano con el CBC Valladolid, Pucela Basket y el BSR
+            Valladolid en baloncesto en silla de ruedas, además de disciplinas con enorme tradición en nuestra ciudad
+            como el rugby (VRAC Quesos Entrepinares, CR El Salvador, El Salvador R.C), el hockey línea (CPLV Caja Rural
+            y CPLV Panteras), el voleibol (Universidad VCV, VCV Vacceas, Valcyl VCV y CD San José) y el fútbol sala
+            (Valladolid Tierno Galván y Valladolid Sport Sala).
           </p>
           <p class="small mb-2">
-            En cada jornada actualizamos los marcadores, las tablas de clasificación, los próximos horarios y nuestros resúmenes detallados para que jugadores, cuerpos técnicos y aficionados dispongan de toda la información deportiva local reunida en un único portal.
+            En cada jornada actualizamos los marcadores, las tablas de clasificación, los próximos horarios y nuestros
+            resúmenes detallados para que jugadores, cuerpos técnicos y aficionados dispongan de toda la información
+            deportiva local reunida en un único portal.
           </p>
         </div>
 

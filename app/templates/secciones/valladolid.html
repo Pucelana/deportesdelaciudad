@@ -169,8 +169,14 @@ Calendario, resultados, clasificación e información del Real Valladolid.
         {% if ultimo_resumen_titular %}
         <h4>{{ ultimo_resumen_titular }}</h4>
 
+        {% if ultimo_resumen_contenido %}
+        <p class="small mt-2 mb-2">
+          {{ ultimo_resumen_contenido[:320] }}...
+        </p>
+        {% endif %}
+
         <a href="{{ ultimo_resumen_url }}" class="enlace-actualidad">
-          Leer resumen →
+          Leer crónica completa →
         </a>
         {% else %}
         <p class="actualidad-sin-datos">
@@ -208,6 +214,15 @@ Calendario, resultados, clasificación e información del Real Valladolid.
 
     </div>
 
+    <!-- CONTEXTO EDITORIAL DEL CLUB (VALOR PARA GOOGLE Y ADSENSE) -->
+    <article class="actualidad-bloque actualidad-proximo fs-6 shadow-lg p-3 p-md-4 mt-3 rounded text-dark">
+      <h2 class="fs-4 fw-bold mb-2 text-wrap text-break" style="white-space: normal !important; word-break: break-word;">Actualidad y seguimiento del Real Valladolid</h2>
+      <p class="mb-2">
+        El <strong>Real Valladolid Club de Fútbol</strong> es el principal referente futbolístico de nuestra ciudad y
+        provincia. Fundado en 1928, el conjunto blanquivioleta disputa sus encuentros como local en el <strong>Estadio
+          Municipal José Zorrilla</strong> y representa el sentimiento pucelano en el fútbol profesional español.
+      </p>
+    </article>
 
   </div>
 </section>

@@ -1,4 +1,15 @@
 {% extends "copas/base_copa.html" %}
+
+{% set rondas_con_partidos = datos_copa.values() | select | list %}
+
+{% block meta_robots %}
+  {% if rondas_con_partidos %}
+    <meta name="robots" content="index, follow" />
+  {% else %}
+    <meta name="robots" content="noindex, follow" />
+  {% endif %}
+{% endblock %}
+
 {% block title %}Copa del Rey | BSR Valladolid | Deportes de la Ciudad{% endblock %}
 
 {% block description %}
@@ -47,7 +58,6 @@ Sigue las eliminatorias y resultados de la copa del rey del BSR Valladolid.
     </small>
   </div>
 
-  {% set rondas_con_partidos = datos_copa.values() | select | list %}
   {% set ns = namespace(ronda_actual=none) %}
 
   {% for ronda, partidos in datos_copa.items() %}

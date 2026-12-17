@@ -17,7 +17,9 @@
     content="{% block keywords %}Supercopa, resultados, calendario, competición SuperCopa{% endblock %}" />
 
   <meta name="author" content="Deportes de la Ciudad" />
+  {% block meta_robots %}
   <meta name="robots" content="index, follow" />
+  {% endblock %}
 
   <link rel="canonical" href="{{ request.url }}" />
 

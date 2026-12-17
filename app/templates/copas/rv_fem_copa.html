@@ -1,4 +1,15 @@
 {% extends "copas/base_copa.html" %}
+
+{% set rondas_con_partidos = datos_copa.values() | select | list %}
+
+{% block meta_robots %}
+  {% if rondas_con_partidos %}
+    <meta name="robots" content="index, follow" />
+  {% else %}
+    <meta name="robots" content="noindex, follow" />
+  {% endif %}
+{% endblock %}
+
 {% block title %}Copa de la Reina | RV Femenino | Deportes de la Ciudad{% endblock %}
 
 {% block description %}

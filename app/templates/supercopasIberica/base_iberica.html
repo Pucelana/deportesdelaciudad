@@ -17,7 +17,9 @@
     content="{% block keywords %}Supercopa Ibérica, resultados, calendario, competición ibérica{% endblock %}" />
 
   <meta name="author" content="Deportes de la Ciudad" />
+  {% block meta_robots %}
   <meta name="robots" content="index, follow" />
+  {% endblock %}
 
   <link rel="canonical" href="{{ request.url }}" />
 

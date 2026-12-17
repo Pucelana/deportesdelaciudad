@@ -1,22 +1,26 @@
 {% extends "resumen/base_resu.html" %}
 {% block title %}
-Resumen deportivo de Valladolid | Deportes de la Ciudad
+Resumen deportivo de Valladolid{% if fecha_seleccionada %} ({{ fecha_seleccionada.strftime('%d/%m/%Y') }} - {{
+fecha_fin_seleccionada.strftime('%d/%m/%Y') }}){% endif %} | Deportes de la Ciudad
 {% endblock %}
 
 {% block description %}
-Todos los resumenes de la jornada: resultados, datos del partido, noticias de cada equipo.
+Crónicas, resultados y análisis de los equipos de Valladolid{% if fecha_seleccionada %} en la jornada del {{
+fecha_seleccionada.strftime('%d/%m') }} al {{ fecha_fin_seleccionada.strftime('%d/%m') }}{% endif %}.
 {% endblock %}
 {% block og_title %}
-Resumen deportivo de Valladolid | Deportes de la Ciudad
+Resumen deportivo de Valladolid{% if fecha_seleccionada %} ({{ fecha_seleccionada.strftime('%d/%m') }} - {{
+fecha_fin_seleccionada.strftime('%d/%m') }}){% endif %}
 {% endblock %}
 {% block og_description %}
-Resultados, datos del partido, noticias de cada equipo.
+Resultados, datos del partido y crónicas de cada equipo de Valladolid.
 {% endblock %}
 {% block twitter_title %}
-Resumen deportivo de Valladolid | Deportes de la Ciudad
+Resumen deportivo de Valladolid{% if fecha_seleccionada %} ({{ fecha_seleccionada.strftime('%d/%m') }} - {{
+fecha_fin_seleccionada.strftime('%d/%m') }}){% endif %}
 {% endblock %}
 {% block twitter_description %}
-Resultados, datos del partido, noticias de cada equipo.
+Resultados, datos del partido y crónicas de cada equipo de Valladolid.
 {% endblock %}
 
 {% block breadcrumb %}
@@ -26,22 +30,39 @@ Resultados, datos del partido, noticias de cada equipo.
             <a href="/" class="text-white text-decoration-none text-analisis fs-6">Inicio</a>
         </li>
         <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
-            Resumen deportivo de Valladolid
+            Resumen deportivo{% if fecha_seleccionada %} ({{ fecha_seleccionada.strftime('%d/%m') }} - {{
+            fecha_fin_seleccionada.strftime('%d/%m') }}){% endif %}
         </li>
     </ol>
 </nav>
 {% endblock %}
+
 {% block contenido %}
+
+<style>
+    .resumen-plegado {
+        max-height: 7.5em !important;
+        overflow: hidden !important;
+        display: block !important;
+    }
+
+    .resumen-expandido {
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+</style>
 
 <div class="container my-2">
 
-    <!-- TÍTULO PRINCIPAL -->
+    <!-- TÍTULO PRINCIPAL ÚNICO POR JORNADA -->
     <h1 class="text-center mb-2 responsive-title">
-        Resumen deportivo de Valladolid
+        Resumen deportivo de Valladolid{% if fecha_seleccionada %} ({{ fecha_seleccionada.strftime('%d/%m') }} - {{
+        fecha_fin_seleccionada.strftime('%d/%m') }}){% endif %}
     </h1>
 
     <p class="text-center mb-3">
-        Repasamos los resultados y lo más destacado de los equipos
+        Repasamos los resultados, crónicas y lo más destacado de los equipos
         de Valladolid, semana a semana.
     </p>
 
@@ -80,11 +101,11 @@ Resultados, datos del partido, noticias de cada equipo.
         {% if fechas_disponibles|length > 1 %}
         <div class="text-center mb-4">
 
-            <label id="historialFechas" class="form-label">
+            <label for="selector-periodo" class="form-label">
                 Consultar otra semana
             </label>
 
-            <select class="form-select mx-auto" style="max-width: 150px;" id="selector-periodo"
+            <select class="form-select mx-auto" style="max-width: 170px;" id="selector-periodo"
                 onchange="if (this.value) window.location.href=this.value;">
                 {% for periodo in periodos_disponibles %}
                 <option value="{{ url_for('resumenes_route_bp.pagina_resumenes', fecha=periodo.inicio.isoformat()) }}"
@@ -100,15 +121,13 @@ Resultados, datos del partido, noticias de cada equipo.
     </div>
 
     <!-- RESÚMENES POR DEPORTE -->
-    <!-- RESÚMENES POR DEPORTE CON PESTAÑAS -->
     <div class="resumenes-tabs">
 
         <!-- BOTONES DE DEPORTES -->
         <div class="d-flex justify-content-center flex-wrap my-2 gap-1">
             {% for deporte, resumenes in resumenes_por_deporte.items() %}
             <button type="button" class="btn btn-outline-light tab-btn {% if loop.first %}active{% endif %}"
-                data-tab="resumen-deporte-{{ loop.index }}"
-                data-deporte="{{ deporte|lower }}">
+                data-tab="resumen-deporte-{{ loop.index }}" data-deporte="{{ deporte|lower }}">
                 {{ deporte }}
             </button>
             {% endfor %}
@@ -122,112 +141,61 @@ Resultados, datos del partido, noticias de cada equipo.
             <div class="tab-pane {% if loop.first %}active{% else %}d-none{% endif %}"
                 id="resumen-deporte-{{ loop.index }}">
 
-                <section class="mb-3">
+                <section class="mb-4">
 
-                    <h2 class="text-center fondo_jornadas text-white fw-bold p-1 mb-0 fs-4">
+                    <h2 class="text-center fondo_jornadas text-white fw-bold p-2 mb-0 fs-4">
                         {{ deporte }}
                     </h2>
 
-                    <!-- TABLET / PC -->
-                    <div class="table-responsive resumenes-tabla-escritorio d-none d-md-block">
-
-                        <table class="table table-bordered tabla_equipos align-middle mb-0">
-                            <thead>
-                                <tr class="text-center">
-                                    <th style="width: 15%;">Equipo</th>
-                                    <th style="width: 20%;">Partido</th>
-                                    <th>Resumen de la jornada</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {% for resumen in resumenes %}
-                                <tr>
-                                    <td class="fw-bold text-center">
+                    <!-- BLOQUE ÚNICO CON TU FONDO MORADO CLARO ORIGINAL (tabla_equipos) -->
+                    <div class="tabla_equipos border border-secondary border-top-0">
+                        {% for resumen in resumenes %}
+                        <article class="p-3 {% if not loop.last %}border-bottom border-secondary{% endif %}">
+                            <div class="row align-items-start g-3">
+                                <!-- DATOS DEL EQUIPO Y PARTIDO -->
+                                <div class="col-12 col-md-3 text-center">
+                                    <h3 class="h5 fw-bold mb-1">
                                         {{ resumen.equipo }}
-                                    </td>
+                                    </h3>
 
-                                    <td class="text-center">
-                                        {% if resumen.rival %}
-                                        {{ resumen.rival }}
-                                        {% endif %}
+                                    {% if resumen.rival %}
+                                    <div>{{ resumen.rival }}</div>
+                                    {% endif %}
 
-                                        {% if resumen.resultado %}
-                                        <div class="fs-6 fw-bold">
-                                            {{ resumen.resultado }}
-                                        </div>
-                                        {% endif %}
+                                    {% if resumen.resultado %}
+                                    <div class="fs-5 fw-bold my-1">
+                                        {{ resumen.resultado }}
+                                    </div>
+                                    {% endif %}
 
-                                        {% if resumen.competicion %}
-                                        <small class="text-muted">
-                                            {{ resumen.competicion }}
-                                        </small>
-                                        {% endif %}
-                                    </td>
+                                    {% if resumen.competicion %}
+                                    <small class="text-muted">
+                                        {{ resumen.competicion }}
+                                    </small>
+                                    {% endif %}
+                                </div>
 
-                                    <td>
-                                        <h3 class="h6 fw-bold titulo-resumen">
-                                            {{ resumen.titular }}
-                                        </h3>
+                                <!-- CRÓNICA COMPLETA EN HTML + PLEGADO VISUAL -->
+                                <div class="col-12 col-md-9">
+                                    <h4 class="h6 fw-bold titulo-resumen mb-2">
+                                        {{ resumen.titular }}
+                                    </h4>
 
-                                        <div class="contenido-resumen">
-                                            <div class="texto-resumen texto-resumen-formato">{{ resumen.contenido }}</div>
-                                            <button type="button" class="btn btn-link p-0 boton-leer-mas">
-                                                Leer más
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                                    <div class="contenido-resumen">
+                                        <div class="texto-resumen texto-resumen-formato resumen-plegado"
+                                            style="white-space: pre-line;">{{ resumen.contenido }}</div>
+                                        <button type="button" class="btn btn-link p-0 mt-1 boton-leer-mas">
+                                            Leer más
+                                        </button>
+                                    </div>
 
-                    </div>
-
-                    <!-- MÓVIL -->
-                    <div class="d-block d-md-none">
-
-                        <table class="table table-bordered tabla_equipos align-middle mb-0">
-                            <tbody>
-                                {% for resumen in resumenes %}
-                                <tr>
-                                    <td>
-                                        <h3 class="h5 fw-bold">
-                                            {{ resumen.equipo }}
-                                        </h3>
-
-                                        {% if resumen.rival %}
-                                        <div>{{ resumen.rival }}</div>
-                                        {% endif %}
-
-                                        {% if resumen.resultado %}
-                                        <div class="fw-bold">
-                                            Resultado: {{ resumen.resultado }}
-                                        </div>
-                                        {% endif %}
-
-                                        {% if resumen.competicion %}
-                                        <small class="text-muted">
-                                            {{ resumen.competicion }}
-                                        </small>
-                                        {% endif %}
-
-                                        <h4 class="h6 fw-bold mt-3 titulo-resumen">
-                                            {{ resumen.titular }}
-                                        </h4>
-
-                                        <div class="contenido-resumen">
-                                            <div class="texto-resumen texto-resumen-formato">{{ resumen.contenido }}</div>
-                                            <button type="button" class="btn btn-link p-0 boton-leer-mas">
-                                                Leer más
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-
+                                    <div class="text-muted small mt-2">
+                                        Por Redacción Deportes de la Ciudad
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                        {% endfor %}
                     </div>
 
                 </section>
@@ -239,6 +207,21 @@ Resultados, datos del partido, noticias de cada equipo.
         </div>
     </div>
 
+    <!-- ENLACES DIRECTOS PARA RASTREO DE GOOGLE (ÚLTIMAS JORNADAS) -->
+    {% if periodos_disponibles|length > 1 %}
+    <nav aria-label="Archivo de jornadas" class="mt-4 pt-3 border-top text-center">
+        <p class="small fw-bold mb-2">Archivo de jornadas anteriores:</p>
+        <div class="d-flex justify-content-center flex-wrap gap-2">
+            {% for periodo in periodos_disponibles[:12] %}
+            <a href="{{ url_for('resumenes_route_bp.pagina_resumenes', fecha=periodo.inicio.isoformat()) }}"
+                class="badge bg-light text-dark text-decoration-none border p-2">
+                {{ periodo.inicio.strftime('%d/%m') }} - {{ periodo.fin.strftime('%d/%m') }}
+            </a>
+            {% endfor %}
+        </div>
+    </nav>
+    {% endif %}
+
     {% endif %}
 
 </div>
@@ -246,134 +229,81 @@ Resultados, datos del partido, noticias de cada equipo.
 {% endblock %}
 
 {% block scripts %}
-
 <script>
     document.addEventListener("DOMContentLoaded", function () {
 
-        // Selector de fechas
-        const selector = document.getElementById("historialFechas");
-
-        if (selector) {
-            selector.addEventListener("change", function () {
-                if (this.value) {
-                    window.location.href = this.value;
-                }
-            });
-        }
-
-        // Mostrar las primeras 50 palabras y desplegar el resto
+        // Botón Leer más / Leer menos en TODOS los deportes (incluso pestañas ocultas)
         document.querySelectorAll(".contenido-resumen").forEach(function (bloque) {
-
             const texto = bloque.querySelector(".texto-resumen");
             const boton = bloque.querySelector(".boton-leer-mas");
 
-            const contenidoCompleto = texto.textContent.trim();
-            const palabras = contenidoCompleto.split(/\s+/);
+            if (!texto || !boton) return;
 
-            if (palabras.length <= 25) {
-                boton.hidden = true;
+            // Si tiene menos de 35 palabras, no hace falta botón
+            const palabras = texto.textContent.trim().split(/\s+/);
+            if (palabras.length <= 35) {
+                boton.style.display = "none";
+                texto.classList.remove("resumen-plegado");
                 return;
             }
 
-            const contenidoCorto = palabras.slice(0, 25).join(" ") + "...";
-
-            texto.textContent = contenidoCorto;
-
             boton.addEventListener("click", function () {
-
-                const expandido = boton.dataset.expandido === "true";
-
+                const expandido = texto.classList.contains("resumen-expandido");
                 if (expandido) {
-                    texto.textContent = contenidoCorto;
+                    texto.classList.remove("resumen-expandido");
+                    texto.classList.add("resumen-plegado");
                     boton.textContent = "Leer más";
-                    boton.dataset.expandido = "false";
                 } else {
-                    texto.textContent = contenidoCompleto;
+                    texto.classList.remove("resumen-plegado");
+                    texto.classList.add("resumen-expandido");
                     boton.textContent = "Leer menos";
-                    boton.dataset.expandido = "true";
                 }
-
             });
-
         });
-
-    });
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    document.querySelectorAll(".resumenes-tabs").forEach(function (grupo) {
-
-        const botones = grupo.querySelectorAll(".tab-btn");
-        const paneles = grupo.querySelectorAll(".tab-pane");
-
-        function activarPestana(boton) {
-
-            const idPanel = boton.dataset.tab;
-
-            paneles.forEach(function (panel) {
-                panel.classList.add("d-none");
-                panel.classList.remove("active");
-            });
-
-            botones.forEach(function (otroBoton) {
-                otroBoton.classList.remove("active");
-            });
-
-            const panelActivo = grupo.querySelector("#" + idPanel);
-
-            if (panelActivo) {
-                panelActivo.classList.remove("d-none");
-                panelActivo.classList.add("active");
-                boton.classList.add("active");
+        // Pestañas de deportes
+        document.querySelectorAll(".resumenes-tabs").forEach(function (grupo) {
+            const botones = grupo.querySelectorAll(".tab-btn");
+            const paneles = grupo.querySelectorAll(".tab-pane");
+            function activarPestana(boton) {
+                const idPanel = boton.dataset.tab;
+                paneles.forEach(function (panel) {
+                    panel.classList.add("d-none");
+                    panel.classList.remove("active");
+                });
+                botones.forEach(function (otroBoton) {
+                    otroBoton.classList.remove("active");
+                });
+                const panelActivo = grupo.querySelector("#" + idPanel);
+                if (panelActivo) {
+                    panelActivo.classList.remove("d-none");
+                    panelActivo.classList.add("active");
+                    boton.classList.add("active");
+                }
             }
-        }
-
-        // Activación manual al pulsar una pestaña
-        botones.forEach(function (boton) {
-
-            boton.addEventListener("click", function () {
-                activarPestana(boton);
+            botones.forEach(function (boton) {
+                boton.addEventListener("click", function () {
+                    activarPestana(boton);
+                });
             });
-
+            function activarDesdeURL() {
+                const deporteURL = decodeURIComponent(window.location.hash.substring(1));
+                if (!deporteURL) return;
+                const normalizar = texto => texto
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\s+/g, "-");
+                const botonDestino = Array.from(botones).find(function (boton) {
+                    return normalizar(boton.dataset.deporte) === normalizar(deporteURL);
+                });
+                if (botonDestino) {
+                    activarPestana(botonDestino);
+                }
+            }
+            activarDesdeURL();
+            window.addEventListener("hashchange", activarDesdeURL);
         });
-
-        // Leer el deporte indicado en la URL
-        function activarDesdeURL() {
-
-            const deporteURL = decodeURIComponent(
-                window.location.hash.substring(1)
-            );
-
-            if (!deporteURL) {
-                return;
-            }
-
-            const normalizar = texto => texto
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/\s+/g, "-");
-
-            const botonDestino = Array.from(botones).find(function (boton) {
-                return normalizar(boton.dataset.deporte) ===
-                       normalizar(deporteURL);
-            });
-
-            if (botonDestino) {
-                activarPestana(botonDestino);
-            }
-        }
-
-        // Activar la pestaña al cargar la página
-        activarDesdeURL();
-
-        // También si cambia el fragmento de la URL
-        window.addEventListener("hashchange", activarDesdeURL);
-
     });
-
-});
 </script>
 
 {% endblock %}

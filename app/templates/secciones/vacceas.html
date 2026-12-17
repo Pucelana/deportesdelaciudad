@@ -1,4 +1,4 @@
-{% extends 'secciones/base.html' %} 
+{% extends 'secciones/base.html' %}
 {% block titulo %} VCV Vacceas {% endblock%}
 
 {% block description %}
@@ -20,11 +20,7 @@ Calendario, resultados, clasificación e información del VCV Vacceas.
 {% block contenido %}
 <div class="team-header">
   <h1 class="responsive-title">VCV Vacceas</h1>
-  <img
-    src="/static/img/valla_voley_sf.webp"
-    alt="VCV Vacceas"
-    class="responsive-logo"
-  />
+  <img src="/static/img/valla_voley_sf.webp" alt="VCV Vacceas" class="responsive-logo" />
 </div>
 <section class="container-lg seccion_deportes">
   <div class="calend_deportes">
@@ -117,22 +113,15 @@ Calendario, resultados, clasificación e información del VCV Vacceas.
           <h2 class="text_uemc">1ª División Fem. (Grp-D)</h2>
         </div>
         <div class="tu-contenedor-h5">
-          <a
-            href="/equipos_voley/calendario_vacceas"
-            class="text-decoration-none text-white"
-          >
-            <h5 class="small-option fw-bold">Calendario Ind.</h5></a
-          >
-          <a
-            href="/equipos_voley/resultados_vacceas"
-            class="text-decoration-none text-white"
-          >
-            <h5 class="small-option fw-bold">Resultados</h5></a
-          >
-          <a
-            href="/equipos_voley/clasif_vacceas"
-            class="text-decoration-none text-white">
-            <h5 class="small-option fw-bold">Clasificaciones</h5></a>
+          <a href="/equipos_voley/calendario_vacceas" class="text-decoration-none text-white">
+            <h5 class="small-option fw-bold">Calendario Ind.</h5>
+          </a>
+          <a href="/equipos_voley/resultados_vacceas" class="text-decoration-none text-white">
+            <h5 class="small-option fw-bold">Resultados</h5>
+          </a>
+          <a href="/equipos_voley/clasif_vacceas" class="text-decoration-none text-white">
+            <h5 class="small-option fw-bold">Clasificaciones</h5>
+          </a>
           <a href="/vacceas/historial" class="text-decoration-none text-white">
             <h5 class="small-option fw-bold">Historial</h5>
           </a>
@@ -146,7 +135,8 @@ Calendario, resultados, clasificación e información del VCV Vacceas.
       <div class="row g-3 align-items-center">
         <div class="col-12 text-center mt-2">
           <a href="/playoffs_vacceas" class="text-decoration-none">
-            <h2 class="text_uemc pt-2">Playoff</h2></a>
+            <h2 class="text_uemc pt-2">Playoff</h2>
+          </a>
         </div>
       </div>
     </div>
@@ -156,7 +146,8 @@ Calendario, resultados, clasificación e información del VCV Vacceas.
       <div class="row g-3 align-items-center">
         <div class="col-12 text-center mt-2">
           <a href="/vacceas_copa" class="text-decoration-none">
-            <h2 class="text_uemc pt-2">Playoff</h2></a>
+            <h2 class="text_uemc pt-2">Playoff</h2>
+          </a>
         </div>
       </div>
     </div>
@@ -209,6 +200,17 @@ Calendario, resultados, clasificación e información del VCV Vacceas.
         </a>
       </div>
     </div>
+    <article class="actualidad-bloque actualidad-proximo fs-6 shadow-lg p-3 p-md-4 mt-3 rounded text-dark">
+      <h2 class="fs-4 fw-bold mb-2 text-wrap text-break"
+        style="white-space: normal !important; word-break: break-word;">
+        Sobre VCV Vacceas
+      </h2>
+      <p class="mb-0">
+        El conjunto <strong>VCV Vacceas</strong> forma parte de la estructura femenina del <strong>Valladolid Club
+          Voleibol</strong>, sirviendo de plataforma competitiva y formativa para las jugadoras de la cantera
+        vallisoletana en el <strong>Polideportivo Fuente de la Mora</strong>.
+      </p>
+    </article>
   </div>
 </section>
 {% include 'componentes/bloque_comercial.html' %}

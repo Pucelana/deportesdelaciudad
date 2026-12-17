@@ -1,4 +1,15 @@
 {% extends "playoff/base_playoff.html" %}
+
+{% set rondas_con_partidos = datos_playoff.values() | select | list %}
+
+{% block meta_robots %}
+  {% if rondas_con_partidos %}
+    <meta name="robots" content="index, follow" />
+  {% else %}
+    <meta name="robots" content="noindex, follow" />
+  {% endif %}
+{% endblock %}
+
 {% block title %}PlayOff | Aula Valladolid | Deportes de la Ciudad{% endblock %}
 
 {% block description %}
