@@ -1,13 +1,7 @@
 {% extends "copas/base_copa.html" %} 
 
-{% set rondas_con_partidos = datos_copa.values() | select | list %}
-
 {% block meta_robots %}
-  {% if rondas_con_partidos %}
-    <meta name="robots" content="index, follow" />
-  {% else %}
-    <meta name="robots" content="noindex, follow" />
-  {% endif %}
+  <meta name="robots" content="noindex, follow" />
 {% endblock %}
 
 {% block title %}Copa del Rey | VARC | Deportes de la Ciudad{%endblock %} 
