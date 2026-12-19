@@ -41,8 +41,7 @@
 
             <div class="card recomendacion-card">
 
-                <div class="recomendacion-imagen">
-
+                <div class="recomendacion-imagen d-flex align-items-center justify-content-center p-3">
                     <img
                         src="{{ url_for(
                             'static',
@@ -50,8 +49,8 @@
                         ) }}"
                         alt="{{ producto.alt }}"
                         class="img-fluid"
+                        style="max-width: 80px; max-height: 80px;"
                     >
-
                 </div>
 
 

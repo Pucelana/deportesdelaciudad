@@ -4,7 +4,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "SENSTON Balón de Baloncesto Adulto",
                 "descripcion": "Balón de tamaño 7 Interior, exterior para adultos. Resistente al desgaste, con excelente agarre y control estable.",
-                "imagen": "balon-senston.webp",
+                "imagen": "balon_seston.webp",
                 "alt": "SENSTON Balón de baloncesto Adulto",
                 "url": "https://link.amazon/B0bPncsTk"
             }],
@@ -45,7 +45,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "YAHEETECH Canasta de Baloncesto",
                 "descripcion": "Canasta para exteriores portátil, altura ajustable 182-213 cm. Con ruedas, base de lastre, para niños y adultos.",
-                "imagen": "canasta-ext.webp",
+                "imagen": "canasta_exter.webp",
                 "alt": "YAHEETECH Canasta de baloncesto",
                 "url": "https://link.amazon/B0f0HOi4Z"
             }],
@@ -86,7 +86,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "FILA Marked Flow Mujer",
                 "descripcion": "Zapatillas baloncesto mujer, con amortiguación alta y suela antideslizante. Transpirables para entrenamientos y competición.",
-                "imagen": "zapatillas-fila.webp",
+                "imagen": "zapa_fila.webp",
                 "alt": "FILA Marked Flow Mujer",
                 "url": "https://link.amazon/B0czi71Lb"
             }],
@@ -127,7 +127,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "HUMMEL hmlCLASSIC EnergizerHB",
                 "descripcion": "Balón de balonmano oficial, tamaño 3, para adultos y jóvenes. Con superficie de goma antideslizante y duradera.",
-                "imagen": "balon-balonmano.webp",
+                "imagen": "balon_balonmano.webp",
                 "alt": "HUMMEL hmlCLASSIC EnergizerHB",
                 "url": "https://link.amazon/B0czi71Lb"
             }],
@@ -168,7 +168,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "KEMPA Pantalón Portero Balonmano",
                 "descripcion": "Pantalón de portero de balonmano, con material transpirable y diseño ergonómico para mayor movilidad.",
-                "imagen": "panta-balonmano.webp",
+                "imagen": "panta_balonmano.webp",
                 "alt": "KEMPA Pantalón Portero Balonmano",
                 "url": "https://link.amazon/B0b122qg4"
             }],
@@ -209,7 +209,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "DUNLOP Porterias Fútbol",
                 "descripcion": "Juego de 2 mini porterías plegables de fútbol de 44x44cm, Kit de entrenamiento para niños y adultos, interior y exterior. ",
-                "imagen": "porterias.webp",
+                "imagen": "porteriass.webp",
                 "alt": "DUNLOP Porterias Fútbol",
                 "url": "https://link.amazon/B0dFkS0Rg"
             }],
@@ -250,7 +250,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "BEAST RAGE Guantes de portero niño",
                 "descripcion": "Guantes de portero para niños y jóvenes, con agarre y protección. Ideales para entrenamientos y partidos de fútbol.",
-                "imagen": "guantes.webp",
+                "imagen": "guantes_niño.webp",
                 "alt": "BEAST RAGE Guantes de portero niño",
                 "url": "https://link.amazon/B0evnPp8S"
             }],
@@ -291,7 +291,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "HY-PRO Uefa Champions League Fútbol",
                 "descripcion": "Balón de fútbol oficial de la UEFA Champions League, tamaño 5, cosido a máquina, para entrenamientos y partidos de competición.",
-                "imagen": "balonuefa2.webp",
+                "imagen": "balon_uefa.webp",
                 "alt": "HY-PRO Uefa Champions League Fútbol",
                 "url": "https://link.amazon/B09uudoqy"
             }],
@@ -373,7 +373,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "ROSEFLOWER Pizarra Entrenador Fútbol",
                 "descripcion": "Pizarra táctica magnética para entrenadores de fútbol, con rotulador y borrador. Ideal para planificar estrategias y tácticas de juego.",
-                "imagen": "entrenador-pizarra.webp",
+                "imagen": "entrenador_pizarra.webp",
                 "alt": "ROSEFLOWER Pizarra Entrenador Fútbol",
                 "url": "https://link.amazon/B078ELFyh"
             }],
@@ -414,7 +414,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "GVOLATEE Accesorios Entrenamiento Fútbol",
                 "descripcion": "Kit de entrenamiento de fútbol con conos, vallas y escaleras de agilidad. Ideal para mejorar la velocidad, coordinación y habilidades técnicas.",
-                "imagen": "acces-entre.webp",
+                "imagen": "entrenamiento.webp",
                 "alt": "GVOLATEE Accesorios Entrenamiento Fútbol",
                 "url": "https://link.amazon/B0i15PbUr"
             }],
