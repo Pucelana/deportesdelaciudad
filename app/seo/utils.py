@@ -24,8 +24,10 @@ EXCLUIR_ENDPOINTS = (
 EXCLUIR_RUTAS_DATOS = (
     "/footer",
     "clasif_",
+    "clasifi",
     "calendario_",
     "resultados_",
+    "resultados2",
     "historial",
     "temporadas",
     "palmares",
