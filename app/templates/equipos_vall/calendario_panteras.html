@@ -1,5 +1,5 @@
-{% extends "equipos_vall/base_equipos_vall.html" %} 
-{% block title %}Calendario Individual | CPLV Panteras C.R | Deportes de la Ciudad{% endblock %} 
+{% extends "equipos_vall/base_equipos_vall.html" %}
+{% block title %}Calendario Individual | CPLV Panteras C.R | Deportes de la Ciudad{% endblock %}
 
 {% block description %}
 Calendario Individual del CPLV Panteras C.R: equipos a los que se enfrenta, ida y vuelta, resultados, puntos y average.
@@ -25,113 +25,99 @@ Consulta el calendario individual actualizada del CPLV Panteras C.R.
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb ms-1">
     <li class="breadcrumb-item">
-      <a
-        href="/seccion/panteras"
-        class="text-white text-decoration-none text-analisis fs-6"
-        >CPLV Panteras C.R</a
-      >
+      <a href="/seccion/panteras" class="text-white text-decoration-none text-analisis fs-6">CPLV Panteras C.R</a>
     </li>
     <li class="breadcrumb-item active text-dark text-analisis fs-6" aria-current="page">
       Calendario Ind.
     </li>
     <li class="breadcrumb-item">
-      <a
-        href="/equipos_hockey/resultados_panteras"
-        class="text-white text-decoration-none text-analisis fs-6"
-        >Resultados</a
-      >
+      <a href="/equipos_hockey/resultados_panteras"
+        class="text-white text-decoration-none text-analisis fs-6">Resultados</a>
     </li>
     <li class="breadcrumb-item">
       <a href="/equipos_hockey/clasif_panteras"
         class="text-white text-decoration-none text-analisis fs-6">Clasificaciones</a>
     </li>
     <li class="breadcrumb-item">
-      <a
-        href="/panteras/historial"
-        class="text-decoration-none text-white text-analisis fs-6">Historial</a>
+      <a href="/panteras/historial" class="text-decoration-none text-white text-analisis fs-6">Historial</a>
     </li>
   </ol>
 </nav>
 {% endblock %} {% block contenido %}
 <div class="contenedor-calendario-individual">
-              <h3 class="equipo-mobile">CALENDARIO INDIVIDUAL 26/27</h3>
-                <small class="texto-intro-calendario">
-                  Consulta el calendario completo del equipo en Liga, jornada a jornada, con todos sus rivales y si disputa cada encuentro en casa o fuera. Una herramienta para seguir los enfrentamientos directos y comprobar el average particular frente a sus rivales.
-                </small>
- <section class="container-lg mb-5 flex-fill copa">
-  <div class="tab-container">
-    <div class="tab-pane active" id="calendario">
-      <!--Tabla Calendario CPLV Caja Rural-->
-      <div class="d-flex justify-content-center">
-        <div class="card tabla_equipos_aula" style="width: 55rem">
-          <div class="card-body">
-            <div class="table-responsive">
-              <table class="table table-bordered tabla_equipos tabla_panteras">
-                <thead>
-                  <tr class="text-center text-dark">
-                    <th></th>
-                    <th colspan="2">Jornadas</th>
-                    <th colspan="4">Resultados</th>
-                    <!--<th colspan="2">Partidos</th>-->
-                  </tr>
-                  <tr class="text-center text-dark">
-                    <th scope="col">Equipos</th>
-                    <th>Ida</th>
-                    <th>Vlt</th>
-                    <th colspan="2">Ida</th>
-                    <th colspan="2">Vlt</th>
-                    <th>Pts</th>
-                    <!--<th>PP</th>-->
-                    <th>Avrg</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for equipo, datos_equipo in tabla_partidos_panteras.items() %}
-                  <tr class="text-center">
-                    <th class="equipo-mobile text-start">{{ equipo }}</th>
-                    <td class="jorn_ida fw-bold">
-                      {% if datos_equipo.get('primer_enfrentamiento') %} J-{{
-                      datos_equipo['primer_enfrentamiento']|replace('Jornada','')
-                      }} {% if
-                      datos_equipo['jornadas'][datos_equipo['primer_enfrentamiento']]['rol_panteras']
-                      %} ({{
-                      datos_equipo['jornadas'][datos_equipo['primer_enfrentamiento']]['rol_panteras']
-                      }}) {% endif %} {% endif %}
-                    </td>
-                    <td class="jorn_vuelta fw-bold">
-                      {% if datos_equipo.get('segundo_enfrentamiento') %} J-{{
-                      datos_equipo['segundo_enfrentamiento']|replace('Jornada','')
-                      }} {% if
-                      datos_equipo['jornadas'][datos_equipo['segundo_enfrentamiento']]['rol_panteras']
-                      %} ({{
-                      datos_equipo['jornadas'][datos_equipo['segundo_enfrentamiento']]['rol_panteras']
-                      }}) {% endif %} {% endif %}
-                    </td>
-                    <td class="resultadoA fw-bold">
-                      {{ tabla_partidos_panteras[equipo]['resultadoA'] }}
-                    </td>
-                    <td class="resultadoB fw-bold">
-                      {{ tabla_partidos_panteras[equipo]['resultadoB'] }}
-                    </td>
-                    <td class="resultadoAA fw-bold">
-                      {{ tabla_partidos_panteras[equipo]['resultadoAA'] }}
-                    </td>
-                    <td class="resultadoBB fw-bold">
-                      {{ tabla_partidos_panteras[equipo]['resultadoBB'] }}
-                    </td>
-                    <td class="part1"></td>
-                    <td class="average"></td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-          </div>
+  <h3 class="equipo-mobile">CALENDARIO INDIVIDUAL 26/27</h3>
+  <small class="texto-intro-calendario">
+    Consulta el calendario completo del equipo en Liga, jornada a jornada, con todos sus rivales y si disputa cada
+    encuentro en casa o fuera. Una herramienta para seguir los enfrentamientos directos y comprobar el average
+    particular frente a sus rivales.
+  </small>
+  <section class="d-flex justify-content-center">
+    <div class="card tabla_equipos_aula w-100" style="max-width: 55rem">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-bordered tabla_equipos tabla_panteras">
+            <thead>
+              <tr class="text-center text-dark">
+                <th></th>
+                <th colspan="2">Jornadas</th>
+                <th colspan="4">Resultados</th>
+                <!--<th colspan="2">Partidos</th>-->
+              </tr>
+              <tr class="text-center text-dark">
+                <th scope="col">Equipos</th>
+                <th>Ida</th>
+                <th>Vlt</th>
+                <th colspan="2">Ida</th>
+                <th colspan="2">Vlt</th>
+                <th>Pts</th>
+                <!--<th>PP</th>-->
+                <th>Avrg</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for equipo, datos_equipo in tabla_partidos_panteras.items() %}
+              <tr class="text-center">
+                <th class="equipo-mobile text-start">{{ equipo }}</th>
+                <td class="jorn_ida fw-bold">
+                  {% if datos_equipo.get('primer_enfrentamiento') %} J-{{
+                  datos_equipo['primer_enfrentamiento']|replace('Jornada','')
+                  }} {% if
+                  datos_equipo['jornadas'][datos_equipo['primer_enfrentamiento']]['rol_panteras']
+                  %} ({{
+                  datos_equipo['jornadas'][datos_equipo['primer_enfrentamiento']]['rol_panteras']
+                  }}) {% endif %} {% endif %}
+                </td>
+                <td class="jorn_vuelta fw-bold">
+                  {% if datos_equipo.get('segundo_enfrentamiento') %} J-{{
+                  datos_equipo['segundo_enfrentamiento']|replace('Jornada','')
+                  }} {% if
+                  datos_equipo['jornadas'][datos_equipo['segundo_enfrentamiento']]['rol_panteras']
+                  %} ({{
+                  datos_equipo['jornadas'][datos_equipo['segundo_enfrentamiento']]['rol_panteras']
+                  }}) {% endif %} {% endif %}
+                </td>
+                <td class="resultadoA fw-bold">
+                  {{ tabla_partidos_panteras[equipo]['resultadoA'] }}
+                </td>
+                <td class="resultadoB fw-bold">
+                  {{ tabla_partidos_panteras[equipo]['resultadoB'] }}
+                </td>
+                <td class="resultadoAA fw-bold">
+                  {{ tabla_partidos_panteras[equipo]['resultadoAA'] }}
+                </td>
+                <td class="resultadoBB fw-bold">
+                  {{ tabla_partidos_panteras[equipo]['resultadoBB'] }}
+                </td>
+                <td class="part1"></td>
+                <td class="average"></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
-  </div>
- </section>
+  </section>
 </div>
 {% endblock %} {% block scripts %}
 <script>

@@ -455,7 +455,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "KASIAN Balón Fútbol Pro KS444",
                 "descripcion": "Balón resistente de alto rendimiento con tecnología Hypercell. Ideal para    entrenamientos y partidos de competición",
-                "imagen": "balon-kasian.webp",
+                "imagen": "balon_kasian.webp",
                 "alt": "KASIAN Balón Fútbol Pro",
                 "url": "https://link.amazon/B0enBxFve"
             }],
@@ -535,11 +535,11 @@ COMERCIAL = {
     "caja": {
         "amazon": {
             "seccion": [{
-                "titulo": "JHDZ Ganchos Colgadores Hockey ",
-                "descripcion": "Ganchos colgadores de hockey para organizar y almacenar tu ropa de hockey de manera eficiente, de 5 ganchos y portatil",
-                "imagen": "perche-hockey.webp",
-                "alt": "JHDZ Ganchos Colgadores Hockey",
-                "url": "https://link.amazon/B0fFlBNhl"
+                "titulo": "BARNETT B-7, Guantes de Hockey Unisex ",
+                "descripcion": "Guantes protectores de hockey unisex, transpirables y cómodos, ideales para entrenamientos y partidos de hockey sobre césped o hielo.",
+                "imagen": "guantes_hockey.webp",
+                "alt": "BARNETT B-7, Guantes de Hockey Unisex ",
+                "url": "https://link.amazon/B0dRbLst6"
             }],
             "calendario": [],
             "resultados": [],
@@ -578,7 +578,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "BAUER XR Patines Hockey Línea",
                 "descripcion": "Patines de hockey en línea para adultos, con ruedas de alta calidad y diseño ergonómico para un rendimiento óptimo en la pista.",
-                "imagen": "patines.webp",
+                "imagen": "patines_linea.webp",
                 "alt": "BAUER XR Patines Hockey Línea",
                 "url": "https://link.amazon/B0jebIpIk"
             }],
@@ -619,7 +619,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "OPRO Protector Bucal Rugby",
                 "descripcion": "Protector bucal de rugby para protección durante los partidos y entrenamientos, excelente comodidad, protección y ajuste.",
-                "imagen": "prot-bucal.webp",
+                "imagen": "protec-bucal.webp",
                 "alt": "OPRO Protector Bucal Rugby",
                 "url": "https://link.amazon/B03FKQQ4k"
             }],
@@ -658,11 +658,11 @@ COMERCIAL = {
     "salvador": {
         "amazon": {
             "seccion": [{
-                "titulo": "GILBERT RUGBY Lampara de mesita",
-                "descripcion": "Lámpara de noche original de pelota de rugby, luz de escritorio. Ideal para decoración de dormitorio, sala de estar y oficina.",
-                "imagen": "lampara-rugby.webp",
-                "alt": "GILBERT RUGBY Lampara de mesita",
-                "url": "https://link.amazon/B07DpFYDA"
+                "titulo": "CANTERBURY Protector de Cabeza Unisex Rugby",
+                "descripcion": "Protector de cabeza unisex para rugby, ideal para protección durante los partidos y entrenamientos.",
+                "imagen": "protector_cabeza.webp",
+                "alt": "CANTERBURY Protector de Cabeza Unisex Rugby",
+                "url": "https://link.amazon/B0bh6ld1i"
             }],
             "calendario": [],
             "resultados": [],
@@ -701,7 +701,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "PHOENIX RAZE Bota Rugby Niño",
                 "descripcion": "Botas de rugby para niños duradera y atemperal. Ajuste regularpara el jugador de todo terreno.",
-                "imagen": "botas-rugby.webp",
+                "imagen": "botas_rugby.webp",
                 "alt": "PHOENIX RAZE Bota Rugby Niño",
                 "url": "https://link.amazon/B0emBL5ir"
             }],
@@ -742,7 +742,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "MIZUNO Mangas Voleibol",
                 "descripcion": "Mangas de voleibol de alta calidad y unisex .",
-                "imagen": "manguito.webp",
+                "imagen": "manga_voley.webp",
                 "alt": "MIZUNO Mangas Voleibol",
                 "url": "https://link.amazon/B00nBY77g"
             }],
@@ -783,7 +783,7 @@ COMERCIAL = {
                 "seccion": [{
                     "titulo": "MONDO Pelota Voleibol Niño",
                     "descripcion": "Pelota de voleibol para niños, tamaño 5, ligera y resistente. Ideal todo tipo de superficie, tanto exterior como interior.",
-                    "imagen": "balon-voley.webp",
+                    "imagen": "balon_voley.webp",
                     "alt": "MONDO Pelota Voleibol Niño",
                     "url": "https://link.amazon/B07Tfv0LU"
                 }],
@@ -824,7 +824,7 @@ COMERCIAL = {
                 "seccion": [{
                     "titulo": "NEWBYINN Red de Rebote Voleibol",
                     "descripcion": "Equipo de entrenamiento de voleibol con red de rebote, ideal para mejorar la técnica, con 5 ángulos de rebote ajustable, 7x4cm.",
-                    "imagen": "red-voley.webp",
+                    "imagen": "red_voley.webp",
                     "alt": "NEWBYINN Red de Rebote Voleibol",
                     "url": "https://link.amazon/B037fFEXe"
                 }],
@@ -865,7 +865,7 @@ COMERCIAL = {
             "seccion": [{
                 "titulo": "FLINTRONIC Rodilleras Voleibol",
                 "descripcion": "Protección para la rodilla, esponja eva de 20mm de grosor, antideslizante para rodillas voleibol, ajustables",
-                "imagen": "rodilleras.webp",
+                "imagen": "rodilleras_voley.webp",
                 "alt": "FLINTRONIC Rodilleras Voleibol",
                 "url": "https://link.amazon/B0hEw1BLp"
             }],
